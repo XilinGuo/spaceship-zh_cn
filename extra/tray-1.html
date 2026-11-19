@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>text · tray 1 · polybar modules</title>
+    <title>状态栏 01 · Polybar 模块</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -266,57 +266,56 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html" aria-current="page">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html" aria-current="page">模块</a>
           <a href="tray-2.html">tmux</a>
-          <a href="tray-3.html">gauges</a>
+          <a href="tray-3.html">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / tray 1 — polybar modules</h1>
+        <h1>状态栏 01 · Polybar 模块</h1>
         <p>
-          Borrowed from polybar and waybar: the model and text labels become one glyph each, values sit flush beside it, and hairline separators group the
-          fields into three zones — what the model is doing on the left, what the text holds in the middle, what steers it on the right. Buffer folds into words
-          as a <b>+n</b> suffix. Steering counts and sound keep short words. Nothing is removed; the strip drops from 31px to 18px and never wraps.
+          参考 Polybar 和 Waybar。用符号代替模型与文本标签，数值紧随其后。细线分隔左侧的模型活动、中间的文本数据与右侧的引导控件。缓冲量以
+          <b>+n</b> 为后缀并入词数，引导控件计数和音效保留短标签。高度从 31px 缩至 18px，并保持单行。
         </p>
       </header>
 
       <section>
-        <h2><b>01</b>live</h2>
+        <h2><b>01</b>互动演示</h2>
         <div class="stack">
           <figure>
-            <figcaption>proposal <small>· 9px / 18px strip, simulated stream</small></figcaption>
+            <figcaption>新方案 <small>· 9px 字号，18px 高，模拟生成</small></figcaption>
             <div class="screen">
               <p>
                 She leaned on the rail and listened for oars, for voices, for anything at all. Gulls had gone quiet hours ago; even the bell buoy hung still in
@@ -326,22 +325,22 @@
             </div>
           </figure>
           <figure>
-            <figcaption>current <small>· 10px / 31px strip</small></figcaption>
+            <figcaption>当前方案 <small>· 10px 字号，31px 高</small></figcaption>
             <div class="screen">
               <p>
                 She leaned on the rail and listened for oars, for voices, for anything at all. Gulls had gone quiet hours ago; even the bell buoy hung still in
                 the slack tide.
               </p>
               <footer class="current">
-                <span class="state">streaming</span>
-                <span>rate<b>12 w/s</b></span>
-                <span>first chunk<b>340ms</b></span>
-                <span>words<b>182</b></span>
-                <span>buffer<b>24</b></span>
-                <span>boxes<b>3</b></span>
-                <span>steering<b>2</b></span>
-                <span>pinned<b>1</b></span>
-                <span>sound<b>on</b></span>
+                <span class="state">生成中</span>
+                <span>生成速度<b>12 词/秒</b></span>
+                <span>首段响应<b>340 毫秒</b></span>
+                <span>词数<b>182</b></span>
+                <span>缓冲<b>24</b></span>
+                <span>关注框<b>3</b></span>
+                <span>引导<b>2</b></span>
+                <span>已固定<b>1</b></span>
+                <span>音效<b>开</b></span>
               </footer>
             </div>
           </figure>
@@ -349,69 +348,69 @@
       </section>
 
       <section>
-        <h2><b>02</b>states</h2>
+        <h2><b>02</b>状态</h2>
         <div class="stack">
           <figure>
-            <figcaption>idle <small>· nothing measured yet, dashes hold the width</small></figcaption>
+            <figcaption>空闲 <small>· 等待读数，横线占位</small></figcaption>
             <footer class="tray bare">
               <span
-                ><span class="mod state"><abbr title="idle">○</abbr>idle</span><span class="mod"><abbr title="rate">»</abbr>—</span
-                ><span class="mod"><abbr title="latency to first chunk">▼</abbr>—</span></span
+                ><span class="mod state"><abbr title="空闲">○</abbr>空闲</span><span class="mod"><abbr title="生成速度">»</abbr>—</span
+                ><span class="mod"><abbr title="首段响应耗时">▼</abbr>—</span></span
               >
               <span
-                ><span class="mod"><abbr title="words">¶</abbr>0<small class="ahead">+0</small></span></span
+                ><span class="mod"><abbr title="词数">¶</abbr>0<small class="ahead">+0</small></span></span
               >
               <span
-                ><span class="mod"><span class="key">box</span>0</span><span class="mod"><span class="key">steer</span>0</span
-                ><span class="mod"><span class="key">pin</span>0</span><button type="button" aria-pressed="true">♪ on</button></span
+                ><span class="mod"><span class="key">关注框</span>0</span><span class="mod"><span class="key">引导</span>0</span
+                ><span class="mod"><span class="key">固定</span>0</span><button type="button" aria-pressed="true">♪ 开</button></span
               >
             </footer>
           </figure>
           <figure>
-            <figcaption>streaming <small>· state and the buffer suffix turn orange</small></figcaption>
+            <figcaption>生成中 <small>· 状态和缓冲量后缀变橙</small></figcaption>
             <footer class="tray bare" data-streaming>
               <span
-                ><span class="mod state"><abbr title="streaming">●</abbr>stream</span><span class="mod"><abbr title="rate">»</abbr>12<small>w/s</small></span
-                ><span class="mod"><abbr title="latency to first chunk">▼</abbr>340<small>ms</small></span></span
+                ><span class="mod state"><abbr title="生成中">●</abbr>生成</span><span class="mod"><abbr title="生成速度">»</abbr>12<small>词/秒</small></span
+                ><span class="mod"><abbr title="首段响应耗时">▼</abbr>340<small>毫秒</small></span></span
               >
               <span
-                ><span class="mod"><abbr title="words">¶</abbr>182<small class="ahead">+24</small></span></span
+                ><span class="mod"><abbr title="词数">¶</abbr>182<small class="ahead">+24</small></span></span
               >
               <span
-                ><span class="mod"><span class="key">box</span>3</span><span class="mod"><span class="key">steer</span>2</span
-                ><span class="mod"><span class="key">pin</span>1</span><button type="button" aria-pressed="true">♪ on</button></span
+                ><span class="mod"><span class="key">关注框</span>3</span><span class="mod"><span class="key">引导</span>2</span
+                ><span class="mod"><span class="key">固定</span>1</span><button type="button" aria-pressed="true">♪ 开</button></span
               >
             </footer>
           </figure>
           <figure>
-            <figcaption>sound off <small>· reads off, dimmed to ink-4</small></figcaption>
+            <figcaption>关闭音效 <small>· 显示「关」，变暗至白色 4</small></figcaption>
             <footer class="tray bare">
               <span
-                ><span class="mod state"><abbr title="idle">○</abbr>idle</span><span class="mod"><abbr title="rate">»</abbr>14<small>w/s</small></span
-                ><span class="mod"><abbr title="latency to first chunk">▼</abbr>298<small>ms</small></span></span
+                ><span class="mod state"><abbr title="空闲">○</abbr>空闲</span><span class="mod"><abbr title="生成速度">»</abbr>14<small>词/秒</small></span
+                ><span class="mod"><abbr title="首段响应耗时">▼</abbr>298<small>毫秒</small></span></span
               >
               <span
-                ><span class="mod"><abbr title="words">¶</abbr>206<small class="ahead">+0</small></span></span
+                ><span class="mod"><abbr title="词数">¶</abbr>206<small class="ahead">+0</small></span></span
               >
               <span
-                ><span class="mod"><span class="key">box</span>3</span><span class="mod"><span class="key">steer</span>2</span
-                ><span class="mod"><span class="key">pin</span>1</span><button type="button" aria-pressed="false">♪ off</button></span
+                ><span class="mod"><span class="key">关注框</span>3</span><span class="mod"><span class="key">引导</span>2</span
+                ><span class="mod"><span class="key">固定</span>1</span><button type="button" aria-pressed="false">♪ 关</button></span
               >
             </footer>
           </figure>
           <figure class="narrow">
-            <figcaption>420px <small>· still one line; the current tray wraps to three</small></figcaption>
+            <figcaption>420px <small>· 保持一行，当前方案会换成三行</small></figcaption>
             <footer class="tray bare" data-streaming>
               <span
-                ><span class="mod state"><abbr title="streaming">●</abbr>stream</span><span class="mod"><abbr title="rate">»</abbr>12<small>w/s</small></span
-                ><span class="mod"><abbr title="latency to first chunk">▼</abbr>340<small>ms</small></span></span
+                ><span class="mod state"><abbr title="生成中">●</abbr>生成</span><span class="mod"><abbr title="生成速度">»</abbr>12<small>词/秒</small></span
+                ><span class="mod"><abbr title="首段响应耗时">▼</abbr>340<small>毫秒</small></span></span
               >
               <span
-                ><span class="mod"><abbr title="words">¶</abbr>182<small class="ahead">+24</small></span></span
+                ><span class="mod"><abbr title="词数">¶</abbr>182<small class="ahead">+24</small></span></span
               >
               <span
-                ><span class="mod"><span class="key">box</span>3</span><span class="mod"><span class="key">steer</span>2</span
-                ><span class="mod"><span class="key">pin</span>1</span><button type="button" aria-pressed="true">♪ on</button></span
+                ><span class="mod"><span class="key">关注框</span>3</span><span class="mod"><span class="key">引导</span>2</span
+                ><span class="mod"><span class="key">固定</span>1</span><button type="button" aria-pressed="true">♪ 开</button></span
               >
             </footer>
           </figure>
@@ -419,26 +418,22 @@
       </section>
 
       <section>
-        <h2><b>03</b>encoding</h2>
+        <h2><b>03</b>视觉编码</h2>
         <dl class="spec">
-          <dt>strip</dt>
-          <dd>
-            18px tall (was 31px), 9px type on a 12px line, 12px side padding. Three-column grid: left zone flush left, middle centered, right zone flush right.
-          </dd>
-          <dt>○ / ● state</dt>
-          <dd>idle in ink-3; while streaming the dot pulses and the word turns orange. "streaming" shortens to "stream".</dd>
-          <dt>» rate · ▼ latency</dt>
-          <dd>numbers in ink with the unit in ink-3, glued to the value.</dd>
-          <dt>¶ words +buffer</dt>
-          <dd>
-            buffer merges into words as a suffix: <b>182+24</b> reads as "182 shown, 24 waiting past the knob". The suffix is orange while the model writes.
-          </dd>
-          <dt>box · steer · pin</dt>
-          <dd>attention boxes, steering knobs, pinned knobs, spelt out as short words in ink-3 so the counts need no legend.</dd>
-          <dt>♪ on / off</dt>
-          <dd>sound toggle with its state in words; off dims the whole button to ink-4.</dd>
-          <dt>labels</dt>
-          <dd>the remaining glyphs (○ ● » ▼ ¶) are <code>&lt;abbr title&gt;</code>, so hovering one spells out the field name.</dd>
+          <dt>条形布局</dt>
+          <dd>高度从 31px 缩至 18px，字号 9px，行高和左右内边距均为 12px。三栏分别左对齐、居中和右对齐。</dd>
+          <dt>○ / ● 状态</dt>
+          <dd>空闲时使用白色 3。生成时圆点闪烁，状态文字变橙并显示为「生成」。</dd>
+          <dt>» 速度 · ▼ 延迟</dt>
+          <dd>数字用纯白，单位紧邻数字并使用白色 3。</dd>
+          <dt>¶ 词数 +缓冲</dt>
+          <dd>缓冲量并入词数作为后缀： <b>182+24</b> 表示已显示 182 词、另有 24 词待展开。生成时后缀亮橙色。</dd>
+          <dt>关注框 · 引导 · 固定</dt>
+          <dd>用白色 3 的短标签标出关注框、引导旋钮、已固定旋钮的数量。</dd>
+          <dt>♪ 开 / 关</dt>
+          <dd>音效开关直接显示开关状态，关闭时整个按钮变暗至白色 4。</dd>
+          <dt>标签</dt>
+          <dd>其余符号（○ ● » ▼ ¶）使用 <code>&lt;abbr title&gt;</code>，悬停时可读到完整名称。</dd>
         </dl>
       </section>
     </main>
@@ -488,12 +483,12 @@
       }
 
       function trayHtml({ isGenerating, wordsPerSecond, firstChunkMs, words, buffer, boxes, steering, pinned, isSoundOn }) {
-        const rate = wordsPerSecond === undefined ? "—" : `${Math.round(wordsPerSecond)}<small>w/s</small>`
-        const firstChunk = firstChunkMs === undefined ? "—" : `${firstChunkMs}<small>ms</small>`
+        const rate = wordsPerSecond === undefined ? "—" : `${Math.round(wordsPerSecond)}<small>词/秒</small>`
+        const firstChunk = firstChunkMs === undefined ? "—" : `${firstChunkMs}<small>毫秒</small>`
         return `
-          <span><span class="mod state"><abbr title="${isGenerating ? "streaming" : "idle"}">${isGenerating ? "●" : "○"}</abbr>${isGenerating ? "stream" : "idle"}</span><span class="mod"><abbr title="rate">»</abbr>${rate}</span><span class="mod"><abbr title="latency to first chunk">▼</abbr>${firstChunk}</span></span>
-          <span><span class="mod"><abbr title="words">¶</abbr>${words}<small class="ahead">+${buffer}</small></span></span>
-          <span><span class="mod"><span class="key">box</span>${boxes}</span><span class="mod"><span class="key">steer</span>${steering}</span><span class="mod"><span class="key">pin</span>${pinned}</span><button type="button" aria-pressed="${isSoundOn}">♪ ${isSoundOn ? "on" : "off"}</button></span>`
+          <span><span class="mod state"><abbr title="${isGenerating ? "生成中" : "空闲"}">${isGenerating ? "●" : "○"}</abbr>${isGenerating ? "生成" : "空闲"}</span><span class="mod"><abbr title="生成速度">»</abbr>${rate}</span><span class="mod"><abbr title="首段响应耗时">▼</abbr>${firstChunk}</span></span>
+          <span><span class="mod"><abbr title="词数">¶</abbr>${words}<small class="ahead">+${buffer}</small></span></span>
+          <span><span class="mod"><span class="key">关注框</span>${boxes}</span><span class="mod"><span class="key">引导</span>${steering}</span><span class="mod"><span class="key">固定</span>${pinned}</span><button type="button" aria-pressed="${isSoundOn}">♪ ${isSoundOn ? "开" : "关"}</button></span>`
       }
     </script>
   </body>

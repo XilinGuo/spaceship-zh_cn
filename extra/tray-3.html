@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>text · tray 3 · corner gauges</title>
+    <title>状态栏 03 · 角落仪表</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -272,58 +272,56 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html">模块</a>
           <a href="tray-2.html">tmux</a>
-          <a href="tray-3.html" aria-current="page">gauges</a>
+          <a href="tray-3.html" aria-current="page">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / tray 3 — corner gauges</h1>
+        <h1>状态栏 03 · 角落仪表</h1>
         <p>
-          Borrowed from btop and conky desktops: replace the full-width footer with a 12px cluster in the bottom-right corner, so the page gets its whole bottom
-          row back. Words are cut almost entirely. A braille sparkline of the rate replaces the state word, since orange and moving means streaming. A 32px
-          gauge replaces the buffer count. Pips replace the small counts: □ per box, ◇ per steering knob, filled ◆ when pinned. First chunk moves into a
-          tooltip. Hovering the cluster raises a short label above each part.
+          参考 btop 和 Conky。在右下角用 12px 高的仪表组代替整行页脚。用盲文点阵曲线显示速度，橙色且不断更新表示生成中。用 32px 仪表显示缓冲量。□ 表示关注框，◇
+          表示引导旋钮，◆ 表示已固定旋钮。首段响应耗时在提示中显示，悬停时各部件上方显示标签。
         </p>
       </header>
 
       <section>
-        <h2><b>01</b>live</h2>
+        <h2><b>01</b>互动演示</h2>
         <div class="stack">
           <figure>
-            <figcaption>proposal <small>· 9px / 12px cluster, simulated stream; hover it for the legend</small></figcaption>
+            <figcaption>新方案 <small>· 9px 字号，12px 高，模拟生成，悬停查看图例</small></figcaption>
             <div class="screen">
               <p>
                 She leaned on the rail and listened for oars, for voices, for anything at all. Gulls had gone quiet hours ago; even the bell buoy hung still in
@@ -333,22 +331,22 @@
             </div>
           </figure>
           <figure>
-            <figcaption>current <small>· 10px / 31px strip</small></figcaption>
+            <figcaption>当前方案 <small>· 10px 字号，31px 高</small></figcaption>
             <div class="screen">
               <p>
                 She leaned on the rail and listened for oars, for voices, for anything at all. Gulls had gone quiet hours ago; even the bell buoy hung still in
                 the slack tide.
               </p>
               <footer class="current">
-                <span class="state">streaming</span>
-                <span>rate<b>12 w/s</b></span>
-                <span>first chunk<b>340ms</b></span>
-                <span>words<b>182</b></span>
-                <span>buffer<b>24</b></span>
-                <span>boxes<b>3</b></span>
-                <span>steering<b>2</b></span>
-                <span>pinned<b>1</b></span>
-                <span>sound<b>on</b></span>
+                <span class="state">生成中</span>
+                <span>生成速度<b>12 词/秒</b></span>
+                <span>首段响应<b>340 毫秒</b></span>
+                <span>词数<b>182</b></span>
+                <span>缓冲<b>24</b></span>
+                <span>关注框<b>3</b></span>
+                <span>引导<b>2</b></span>
+                <span>已固定<b>1</b></span>
+                <span>音效<b>开</b></span>
               </footer>
             </div>
           </figure>
@@ -356,82 +354,76 @@
       </section>
 
       <section>
-        <h2><b>02</b>states</h2>
+        <h2><b>02</b>状态</h2>
         <div class="stack static">
           <figure>
-            <figcaption>idle, fresh <small>· flat dotted baseline, empty gauge, no pips</small></figcaption>
+            <figcaption>空闲，尚未生成 <small>· 点阵为平线，仪表为空</small></figcaption>
             <footer class="tray">
-              <span data-label="w/s" title="no stream yet"><span class="spark">⣀⣀⣀⣀⣀⣀⣀⣀</span>—</span>
-              <span data-label="words"
+              <span data-label="词/秒" title="尚未生成"><span class="spark">⣀⣀⣀⣀⣀⣀⣀⣀</span>—</span>
+              <span data-label="词数"
                 ><span>0</span><span class="gauge" style="--ahead: 0"><i></i></span
               ></span>
-              <span data-label="boxes" class="pips">·</span>
-              <span data-label="knobs" class="pips">·</span>
-              <button type="button" aria-pressed="true" title="sound">♪</button>
+              <span data-label="关注框" class="pips">·</span>
+              <span data-label="旋钮" class="pips">·</span>
+              <button type="button" aria-pressed="true" title="音效">♪</button>
             </footer>
           </figure>
           <figure>
-            <figcaption>streaming <small>· sparkline and gauge turn orange</small></figcaption>
+            <figcaption>生成中 <small>· 曲线和仪表变橙</small></figcaption>
             <footer class="tray" data-streaming>
-              <span data-label="w/s" title="first chunk 340ms"><span class="spark">⣀⣀⣠⣴⣶⣾⣷⣿</span>12</span>
-              <span data-label="words"
+              <span data-label="词/秒" title="首段响应 340 毫秒"><span class="spark">⣀⣀⣠⣴⣶⣾⣷⣿</span>12</span>
+              <span data-label="词数"
                 ><span>182</span><span class="gauge" style="--ahead: 0.5"><i></i></span
               ></span>
-              <span data-label="boxes" class="pips">□□□</span>
-              <span data-label="knobs" class="pips">◆◇</span>
-              <button type="button" aria-pressed="true" title="sound">♪</button>
+              <span data-label="关注框" class="pips">□□□</span>
+              <span data-label="旋钮" class="pips">◆◇</span>
+              <button type="button" aria-pressed="true" title="音效">♪</button>
             </footer>
           </figure>
           <figure>
-            <figcaption>idle after a stream <small>· the history decays to the baseline in gray</small></figcaption>
+            <figcaption>生成结束后空闲 <small>· 灰色历史曲线逐渐回到基线</small></figcaption>
             <footer class="tray">
-              <span data-label="w/s" title="first chunk 340ms"><span class="spark">⣶⣿⣷⣶⣦⣄⣀⣀</span>14</span>
-              <span data-label="words"
+              <span data-label="词/秒" title="首段响应 340 毫秒"><span class="spark">⣶⣿⣷⣶⣦⣄⣀⣀</span>14</span>
+              <span data-label="词数"
                 ><span>206</span><span class="gauge" style="--ahead: 0.1"><i></i></span
               ></span>
-              <span data-label="boxes" class="pips">□□□</span>
-              <span data-label="knobs" class="pips">◆◇</span>
-              <button type="button" aria-pressed="false" title="sound">♪</button>
+              <span data-label="关注框" class="pips">□□□</span>
+              <span data-label="旋钮" class="pips">◆◇</span>
+              <button type="button" aria-pressed="false" title="音效">♪</button>
             </footer>
           </figure>
           <figure>
-            <figcaption>many <small>· more than five pips collapse to glyph×n</small></figcaption>
+            <figcaption>多项 <small>· 超过五个标记时显示为「符号×数量」</small></figcaption>
             <footer class="tray">
-              <span data-label="w/s" title="first chunk 310ms"><span class="spark">⣀⣀⣀⣀⣀⣠⣤⣤</span>11</span>
-              <span data-label="words"
+              <span data-label="词/秒" title="首段响应 310 毫秒"><span class="spark">⣀⣀⣀⣀⣀⣠⣤⣤</span>11</span>
+              <span data-label="词数"
                 ><span>1204</span><span class="gauge" style="--ahead: 1"><i></i></span
               ></span>
-              <span data-label="boxes" class="pips">□×8</span>
-              <span data-label="knobs" class="pips">◆◆◇◇</span>
-              <button type="button" aria-pressed="true" title="sound">♪</button>
+              <span data-label="关注框" class="pips">□×8</span>
+              <span data-label="旋钮" class="pips">◆◆◇◇</span>
+              <button type="button" aria-pressed="true" title="音效">♪</button>
             </footer>
           </figure>
         </div>
       </section>
 
       <section>
-        <h2><b>03</b>encoding</h2>
+        <h2><b>03</b>视觉编码</h2>
         <dl class="spec">
-          <dt>placement</dt>
-          <dd>
-            absolute in the bottom-right corner, 12px from the right and 6px from the bottom, on a black backing only as wide as its content. No border and no
-            full-width band; the body loses its 31px bottom padding.
-          </dd>
-          <dt>⣀⣠⣴⣿ rate</dt>
-          <dd>
-            8 braille cells hold 16 rate samples, newest on the right, each 1 to 4 dots tall, with the current w/s numeral after them. Orange while streaming,
-            ink-3 when idle. This replaces the state word and the pulsing dot.
-          </dd>
-          <dt>removed</dt>
-          <dd>the "streaming / idle" word, every label, units. First chunk moves to the sparkline's tooltip.</dd>
-          <dt>words ▬</dt>
-          <dd>words shown as a numeral; buffer as a 32×4px gauge filling to 48 words waiting past the knob. Orange while it grows.</dd>
-          <dt>□ pips</dt>
-          <dd>one per attention box, · when none, □×n past five.</dd>
-          <dt>◆◇ pips</dt>
-          <dd>one per future knob: ◆ pinned, ◇ steering only. Two fields become one row of glyphs.</dd>
-          <dt>legend</dt>
-          <dd>hovering the cluster fades in a short ink-3 label above each part (CSS <code>attr(data-label)</code>).</dd>
+          <dt>位置</dt>
+          <dd>绝对定位在右下角，距右侧 12px、底部 6px。黑色背景宽度随内容变化。页面无需为全宽页脚预留 31px 底部空间。</dd>
+          <dt>⣀⣠⣴⣿ 生成速度</dt>
+          <dd>八个盲文字符容纳 16 个速度样本，最新值在右侧。每个样本高一至四点，末尾显示当前每秒词数。生成时用橙色，空闲时用白色 3。</dd>
+          <dt>省略内容</dt>
+          <dd>省去常驻的状态文字、标签和单位。首段耗时移到速度曲线的提示中。</dd>
+          <dt>词数 ▬</dt>
+          <dd>已显示词数用数字表示。待展开词数用 32×4px 仪表表示，48 词时填满，增长时变橙。</dd>
+          <dt>□ 关注框标记</dt>
+          <dd>每个关注框一个标记。没有时显示 ·，超过五个时显示 □×数量。</dd>
+          <dt>◆◇ 旋钮标记</dt>
+          <dd>每个续写旋钮一个标记。◆ 表示已固定，◇ 表示正在引导，两项合并在同一行。</dd>
+          <dt>图例</dt>
+          <dd>悬停在仪表组上时，各部件上方会淡入白色 3 的标签，使用 CSS <code>attr(data-label)</code>).</dd>
         </dl>
       </section>
     </main>
@@ -486,13 +478,13 @@
       }
 
       function trayHtml({ wordsPerSecond, firstChunkMs, words, buffer, boxes, steering, pinned, isSoundOn }, rates) {
-        const firstChunk = firstChunkMs === undefined ? "no stream yet" : `first chunk ${firstChunkMs}ms`
+        const firstChunk = firstChunkMs === undefined ? "尚未生成" : `首段响应 ${firstChunkMs} 毫秒`
         return `
-          <span data-label="w/s" title="${firstChunk}"><span class="spark">${sparkline(rates, 16)}</span>${wordsPerSecond === undefined ? "—" : Math.round(wordsPerSecond)}</span>
-          <span data-label="words"><span>${words}</span><span class="gauge" style="--ahead: ${Math.min(1, buffer / GAUGE_WORDS)}"><i></i></span></span>
-          <span data-label="boxes" class="pips">${pips("□", boxes)}</span>
-          <span data-label="knobs" class="pips">${steering === 0 ? "·" : "◆".repeat(pinned) + "◇".repeat(steering - pinned)}</span>
-          <button type="button" aria-pressed="${isSoundOn}" title="sound">♪</button>`
+          <span data-label="词/秒" title="${firstChunk}"><span class="spark">${sparkline(rates, 16)}</span>${wordsPerSecond === undefined ? "—" : Math.round(wordsPerSecond)}</span>
+          <span data-label="词数"><span>${words}</span><span class="gauge" style="--ahead: ${Math.min(1, buffer / GAUGE_WORDS)}"><i></i></span></span>
+          <span data-label="关注框" class="pips">${pips("□", boxes)}</span>
+          <span data-label="旋钮" class="pips">${steering === 0 ? "·" : "◆".repeat(pinned) + "◇".repeat(steering - pinned)}</span>
+          <button type="button" aria-pressed="${isSoundOn}" title="音效">♪</button>`
       }
 
       function pips(glyph, count) {

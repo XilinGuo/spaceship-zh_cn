@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>text · tray 2 · tmux status line</title>
+    <title>状态栏 02 · tmux 状态行</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -253,57 +253,56 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html">模块</a>
           <a href="tray-2.html" aria-current="page">tmux</a>
-          <a href="tray-3.html">gauges</a>
+          <a href="tray-3.html">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / tray 2 — tmux status line</h1>
+        <h1>状态栏 02 · tmux 状态行</h1>
         <p>
-          Borrowed from tmux and vim statuslines: a solid mode block on the left, a dense run of one-letter keys, a toggle on the right, all on a 14px band with
-          no border. The idea is to remove what only matters while text is arriving. Rate and first chunk live inside the orange <b>STREAM</b> block and
-          disappear with it; idle shows a white <b>IDLE</b> block and nothing else about the model. Labels shrink to the single letter a tmux user would bind.
+          参考 tmux 和 Vim 状态行。14px 高的无边框横条左侧是模式块，中间是单字母指标，右侧是开关。生成速度和首段响应只在橙色
+          <b>生成中</b> 块内显示。空闲时仅显示白色 <b>空闲</b> 块，其他模型数据收起。指标标签使用 tmux 风格的单字母。
         </p>
       </header>
 
       <section>
-        <h2><b>01</b>live</h2>
+        <h2><b>01</b>互动演示</h2>
         <div class="stack">
           <figure>
-            <figcaption>proposal <small>· 9px / 14px band, simulated stream</small></figcaption>
+            <figcaption>新方案 <small>· 9px 字号，14px 高，模拟生成</small></figcaption>
             <div class="screen">
               <p>
                 She leaned on the rail and listened for oars, for voices, for anything at all. Gulls had gone quiet hours ago; even the bell buoy hung still in
@@ -313,22 +312,22 @@
             </div>
           </figure>
           <figure>
-            <figcaption>current <small>· 10px / 31px strip</small></figcaption>
+            <figcaption>当前方案 <small>· 10px 字号，31px 高</small></figcaption>
             <div class="screen">
               <p>
                 She leaned on the rail and listened for oars, for voices, for anything at all. Gulls had gone quiet hours ago; even the bell buoy hung still in
                 the slack tide.
               </p>
               <footer class="current">
-                <span class="state">streaming</span>
-                <span>rate<b>12 w/s</b></span>
-                <span>first chunk<b>340ms</b></span>
-                <span>words<b>182</b></span>
-                <span>buffer<b>24</b></span>
-                <span>boxes<b>3</b></span>
-                <span>steering<b>2</b></span>
-                <span>pinned<b>1</b></span>
-                <span>sound<b>on</b></span>
+                <span class="state">生成中</span>
+                <span>生成速度<b>12 词/秒</b></span>
+                <span>首段响应<b>340 毫秒</b></span>
+                <span>词数<b>182</b></span>
+                <span>缓冲<b>24</b></span>
+                <span>关注框<b>3</b></span>
+                <span>引导<b>2</b></span>
+                <span>已固定<b>1</b></span>
+                <span>音效<b>开</b></span>
               </footer>
             </div>
           </figure>
@@ -336,85 +335,79 @@
       </section>
 
       <section>
-        <h2><b>02</b>states</h2>
+        <h2><b>02</b>状态</h2>
         <div class="stack">
           <figure>
-            <figcaption>idle <small>· the white block alone; rate and first chunk are gone</small></figcaption>
+            <figcaption>空闲 <small>· 只显示白色状态块</small></figcaption>
             <footer class="tray">
-              <span class="mode">idle</span>
+              <span class="mode">空闲</span>
               <span class="counts"
                 ><span><kbd>w</kbd>206<span class="ahead">+0</span></span
                 ><span><kbd>b</kbd>3</span><span><kbd>s</kbd>2</span><span><kbd>p</kbd>1</span></span
               >
-              <button type="button" aria-pressed="true">♪ on</button>
+              <button type="button" aria-pressed="true">♪ 开</button>
             </footer>
           </figure>
           <figure>
-            <figcaption>streaming, waiting <small>· block turns orange, first chunk not in yet</small></figcaption>
+            <figcaption>生成中，等待首段 <small>· 状态块变橙，等待首段响应</small></figcaption>
             <footer class="tray" data-streaming>
-              <span class="mode">stream<span>…</span></span>
+              <span class="mode">生成<span>…</span></span>
               <span class="counts"
                 ><span><kbd>w</kbd>206<span class="ahead">+0</span></span
                 ><span><kbd>b</kbd>3</span><span><kbd>s</kbd>2</span><span><kbd>p</kbd>1</span></span
               >
-              <button type="button" aria-pressed="true">♪ on</button>
+              <button type="button" aria-pressed="true">♪ 开</button>
             </footer>
           </figure>
           <figure>
-            <figcaption>streaming <small>· the block carries rate and first chunk while text arrives</small></figcaption>
+            <figcaption>生成中 <small>· 生成时显示速度和首段响应耗时</small></figcaption>
             <footer class="tray" data-streaming>
-              <span class="mode">stream<span>12w/s</span><span>340ms</span></span>
+              <span class="mode">生成<span>12 词/秒</span><span>340 毫秒</span></span>
               <span class="counts"
                 ><span><kbd>w</kbd>182<span class="ahead">+24</span></span
                 ><span><kbd>b</kbd>3</span><span><kbd>s</kbd>2</span><span><kbd>p</kbd>1</span></span
               >
-              <button type="button" aria-pressed="true">♪ on</button>
+              <button type="button" aria-pressed="true">♪ 开</button>
             </footer>
           </figure>
           <figure>
-            <figcaption>sound off <small>· the right segment loses its fill</small></figcaption>
+            <figcaption>关闭音效 <small>· 右侧开关的填充消失</small></figcaption>
             <footer class="tray">
-              <span class="mode">idle</span>
+              <span class="mode">空闲</span>
               <span class="counts"
                 ><span><kbd>w</kbd>206<span class="ahead">+0</span></span
                 ><span><kbd>b</kbd>3</span><span><kbd>s</kbd>2</span><span><kbd>p</kbd>1</span></span
               >
-              <button type="button" aria-pressed="false">♪ off</button>
+              <button type="button" aria-pressed="false">♪ 关</button>
             </footer>
           </figure>
           <figure class="narrow">
-            <figcaption>420px <small>· fits with room to spare</small></figcaption>
+            <figcaption>420px <small>· 单行排列，仍有余量</small></figcaption>
             <footer class="tray" data-streaming>
-              <span class="mode">stream<span>12w/s</span><span>340ms</span></span>
+              <span class="mode">生成<span>12 词/秒</span><span>340 毫秒</span></span>
               <span class="counts"
                 ><span><kbd>w</kbd>182<span class="ahead">+24</span></span
                 ><span><kbd>b</kbd>3</span><span><kbd>s</kbd>2</span><span><kbd>p</kbd>1</span></span
               >
-              <button type="button" aria-pressed="true">♪ on</button>
+              <button type="button" aria-pressed="true">♪ 开</button>
             </footer>
           </figure>
         </div>
       </section>
 
       <section>
-        <h2><b>03</b>encoding</h2>
+        <h2><b>03</b>视觉编码</h2>
         <dl class="spec">
-          <dt>band</dt>
-          <dd>
-            14px tall (was 31px), 9px type with line-height equal to the band, no border or vertical padding. Background ink-5 so it reads as a band without a
-            rule.
-          </dd>
-          <dt>mode block</dt>
-          <dd>
-            uppercase, tracked +0.06em, solid fill with a 6px powerline wedge. IDLE: white on black. STREAM: orange, followed by rate and first chunk in
-            lowercase (an ellipsis until the first chunk lands).
-          </dd>
-          <dt>removed</dt>
-          <dd>rate and first chunk while idle. They describe the last stream and go stale as soon as it ends.</dd>
+          <dt>横条</dt>
+          <dd>高度从 31px 缩至 14px，字号 9px，行高与横条同高，无边框和垂直内边距。底色使用白色 5。</dd>
+          <dt>模式块</dt>
+          <dd>模式块字距增加 0.06em，使用实色填充，末端有 6px 的 Powerline 楔形。空闲块为黑底白字。生成块为橙色，后接速度和首段耗时，等待响应时显示省略号。</dd>
+          <dt>省略内容</dt>
+          <dd>空闲时隐藏上一次生成的速度和首段响应耗时。</dd>
           <dt>w b s p</dt>
-          <dd>words, boxes, steering, pinned. Single-letter keys in ink-3, values in ink. Buffer folds into words as <b>+n</b>, orange while it grows.</dd>
-          <dt>♪ segment</dt>
-          <dd>right-hand wedge, filled ink-4 when on and unfilled when off.</dd>
+          <dd>依次是词数、关注框、引导旋钮、固定旋钮。标签使用白色 3，数值用纯白。缓冲量并入词数，以 <b>+n</b>显示，增长时为橙色。</dd>
+          <dt>♪ 音效区</dt>
+          <dd>右侧楔形，开启时用白色 4 填充，关闭时为空。</dd>
         </dl>
       </section>
     </main>
@@ -465,11 +458,11 @@
       }
 
       function trayHtml({ isGenerating, wordsPerSecond, firstChunkMs, words, buffer, boxes, steering, pinned, isSoundOn }) {
-        const telemetry = firstChunkMs === undefined ? "<span>…</span>" : `<span>${Math.round(wordsPerSecond)}w/s</span><span>${firstChunkMs}ms</span>`
+        const telemetry = firstChunkMs === undefined ? "<span>…</span>" : `<span>${Math.round(wordsPerSecond)}w/s</span><span>${firstChunkMs} 毫秒</span>`
         return `
-          <span class="mode">${isGenerating ? `stream${telemetry}` : "idle"}</span>
+          <span class="mode">${isGenerating ? `生成${telemetry}` : "空闲"}</span>
           <span class="counts"><span><kbd>w</kbd>${words}<span class="ahead">+${buffer}</span></span><span><kbd>b</kbd>${boxes}</span><span><kbd>s</kbd>${steering}</span><span><kbd>p</kbd>${pinned}</span></span>
-          <button type="button" aria-pressed="${isSoundOn}">♪ ${isSoundOn ? "on" : "off"}</button>`
+          <button type="button" aria-pressed="${isSoundOn}">♪ ${isSoundOn ? "开" : "关"}</button>`
       }
     </script>
   </body>

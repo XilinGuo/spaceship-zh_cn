@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>text · soundboard · signal × telemetry</title>
+    <title>音效面板 · 信号 × 遥测</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -727,139 +727,112 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html" aria-current="page">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html" aria-current="page">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html">模块</a>
           <a href="tray-2.html">tmux</a>
-          <a href="tray-3.html">gauges</a>
+          <a href="tray-3.html">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / soundboard — signal × telemetry</h1>
+        <h1>音效面板 · 信号 × 遥测</h1>
         <p>
-          Sound follows the same two inks as the picture. Your hand makes clicks: short filtered-noise transients, the friction of the instrument. The model
-          makes tones: small FM blips with a slightly metallic ratio, the audible version of orange. When something settles, it ends on a plain sine. Every
-          pitch comes from one pentatonic scale, so overlapping sounds never clash. ▶ auditions a variant; the dot selects it. Click the dot again to clear it.
-          Every event is optional. Round 2: last round's picks are now option a and preselected. Generation is silent. Revealing words by hand plays a quiet
-          tick. All deletions share one sound, and pin has new confirmation candidates.
+          声音也区分用户操作和模型活动。操作时播放短促的滤波噪声，模型活动用略带金属感的 FM 音，状态稳定时以正弦音收尾。所有音高来自同一五声音阶。点击 ▶
+          试听，点击圆点选择，再点一次取消。每种事件的音效都可关闭。上一轮选中的声音在本轮预选为 A
+          方案。后台生成静音，展开文字时有轻响，删除共用一个音效，并增加了固定时的确认音。
         </p>
       </header>
 
       <div class="controls">
-        <label>volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" /><output id="volume-out">.70</output></label>
-        <label><input type="checkbox" id="pan" checked />spatial pan</label>
-        <label title="Not exported"><input type="checkbox" id="fallback" checked />pads play “a” when unselected</label>
-        <span id="last">last <b>—</b></span>
+        <label>音量 <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" /><output id="volume-out">.70</output></label>
+        <label><input type="checkbox" id="pan" checked />立体声定位</label>
+        <label title="不导出此项"><input type="checkbox" id="fallback" checked />未选择时试听 A 方案</label>
+        <span id="last">上次播放 <b>—</b></span>
         <span class="spacer"></span>
-        <span><output id="count">0</output> selected</span>
-        <button class="text" id="pick-a" type="button">select all a</button>
-        <button class="text" id="clear" type="button">clear</button>
-        <button class="text primary" id="download" type="button">download selection.txt</button>
+        <span><output id="count">0</output> 已选</span>
+        <button class="text" id="pick-a" type="button">全部选择 A</button>
+        <button class="text" id="clear" type="button">清空</button>
+        <button class="text primary" id="download" type="button">下载 selection.txt</button>
       </div>
 
       <section>
-        <h2><b>01</b>grammar</h2>
+        <h2><b>01</b>音效规则</h2>
         <dl class="spec">
-          <dt>hand · ink</dt>
-          <dd>
-            Bandpass-noise clicks, 1–4 kHz, 3–6 ms, sometimes with a sine body. Heard only while your hand moves something: grab, release, detents, steps. They
-            are the haptics.
-          </dd>
-          <dt>model · hot</dt>
-          <dd>
-            FM blips, ratio 3.01. Heard when the model hands you something: a menu loading or arriving, or a realization score. Orange, made audible. Background
-            generation is silent because it starts and stops too often to be worth hearing.
-          </dd>
-          <dt>reveal · hush</dt>
-          <dd>
-            Revealing and scrubbing words is the most frequent sound, so it is the quietest and plainest: one fixed-pitch tick under 10 ms, slightly higher
-            forward and lower back. It plays at most once per 30 ms and softens as you drag faster. Lines and the column edge have no sound of their own.
-          </dd>
-          <dt>settled · sine</dt>
-          <dd>
-            A plain sine closes a state. The margin pin is the strongest case and the only resolved chord on the board: a live control becoming a stable fact.
-          </dd>
-          <dt>removal · dash out</dt>
-          <dd>
-            One sound for every deletion, whether box or future knob. It mirrors the spawn's two dashes, played outward and falling, so creation and removal are
-            a recognizable pair.
-          </dd>
-          <dt>provisional · breath</dt>
-          <dd>
-            Dashed states (choosing, loading, a new knob) use airy noise. Committed states (tuned, taken, pinned) use tones, just as dashed lines turn solid.
-          </dd>
-          <dt>pitch</dt>
-          <dd>
-            E-major pentatonic, E4 to E7. Higher means forward, more, added. Lower means back, less, removed. Values such as score, strength, angle and word
-            count map onto the scale, so the pitch tells you the value.
-          </dd>
-          <dt>time</dt>
-          <dd>
-            Same tokens as motion. Feedback stays under 120 ms and most of it under 30 ms. A measured value arriving takes 300 ms. Only the margin pin lasts 600
-            ms. Sounds under the pointer start within one frame and are never eased.
-          </dd>
-          <dt>space</dt>
-          <dd>Stereo pan follows screen x. The pin sounds where it lands, in the margin.</dd>
-          <dt>loudness</dt>
-          <dd>One-shots on top, continuous textures about 20 dB lower, and the word tick quietest of all. Silence is the default state.</dd>
+          <dt>用户操作 · 白色</dt>
+          <dd>使用 1–4 kHz、3–6 ms 的带通噪声短音，有时叠加正弦音。抓取、松开、越过卡位和刻度时播放。</dd>
+          <dt>模型活动 · 高亮</dt>
+          <dd>使用频率比 3.01 的 FM 提示音标出菜单加载、加载完成和达成度更新。后台生成频繁启停，保持静音。</dd>
+          <dt>展开文本 · 轻响</dt>
+          <dd>展开或回退文字时播放不到 10ms 的短音，前进音高略高，回退略低。每 30ms 最多播放一次，拖动越快音量越低。跨行或到达栏边时无额外音效。</dd>
+          <dt>状态稳定 · 正弦音</dt>
+          <dd>状态稳定时播放单纯的正弦音。旋钮固定到页边时使用唯一的结尾和弦，表示控制目标已实现。</dd>
+          <dt>移除 · 渐弱短音</dt>
+          <dd>删除关注框和续写旋钮共用一种音效。它呼应创建时的两个短音，但音高逐步下降。</dd>
+          <dt>暂定状态 · 气声</dt>
+          <dd>选择、加载、新建等虚线状态使用气声，确认、调节完成和固定等实线状态使用有音高的提示音。</dd>
+          <dt>音高</dt>
+          <dd>使用 E 大调五声音阶，范围 E4 至 E7。音高上行表示前进、增加或添加，下行表示回退、减少或移除。分数、强度、角度和词数都映射到音阶。</dd>
+          <dt>时长</dt>
+          <dd>音效沿用动效时长。交互反馈少于 120ms，多数少于 30ms。测量值到达时的音效为 300ms，页边固定为 600ms。指针操作的声音在一帧内直接响起。</dd>
+          <dt>声像</dt>
+          <dd>声像跟随屏幕横向坐标。固定旋钮时，声音从它停靠的页边响起。</dd>
+          <dt>响度</dt>
+          <dd>单次提示音最显著，持续音低约 20dB，逐词轻响最低。默认静音。</dd>
         </dl>
       </section>
 
       <section>
-        <h2><b>02</b>playground</h2>
+        <h2><b>02</b>交互测试</h2>
         <div style="display: grid; gap: 12px">
           <div class="pads">
             <figure class="cell" style="margin: 0">
               <div class="pad" id="caret-pad">
                 <p class="col" id="caret-col"></p>
-                <button class="knob" id="caret-knob" type="button" aria-label="main knob"></button>
+                <button class="knob" id="caret-knob" type="button" aria-label="主旋钮"></button>
               </div>
               <figcaption>
-                main knob · caret
-                <small
-                  >Drag right to reveal words and left to scrub them back. Line changes and the column edge are silent. Hover the knob, hold it still to spawn,
-                  or double click it to expand or collapse.</small
-                >
+                主旋钮 · 文本位置
+                <small>向右拖动可展开词语，向左拖动可回退。跨行和栏边无音效。可悬停在旋钮上，按住创建旋钮，或双击展开与折叠。</small>
               </figcaption>
             </figure>
             <figure class="cell" style="margin: 0">
               <div class="pad" id="att-pad">
                 <p class="col" id="att-col"></p>
-                <div class="pad-actions"><button class="text" id="att-reset" type="button">restore boxes</button></div>
+                <div class="pad-actions"><button class="text" id="att-reset" type="button">恢复关注框</button></div>
               </div>
               <figcaption>
-                attention boxes
-                <small>Hover a box, drag it to move its keyword, double click to delete it, or select words to make a new one.</small>
+                关注框
+                <small>悬停在关注框上，拖动它可移动关键词，双击可删除，选中文本可创建新框。</small>
               </figcaption>
             </figure>
             <figure class="cell wide" style="margin: 0">
@@ -867,36 +840,29 @@
                 <div class="stage" id="fan-stage"></div>
                 <aside>
                   <fieldset id="fan-mode">
-                    <legend>spawn as</legend>
-                    <label><input type="radio" name="fan-mode" value="choosing" checked />choosing</label>
-                    <label><input type="radio" name="fan-mode" value="scale" />scale</label>
-                    <label><input type="radio" name="fan-mode" value="choice" />choice</label>
-                    <label><input type="radio" name="fan-mode" value="fail" />menu fails</label>
+                    <legend>创建状态</legend>
+                    <label><input type="radio" name="fan-mode" value="choosing" checked />选择中</label>
+                    <label><input type="radio" name="fan-mode" value="scale" />连续刻度</label>
+                    <label><input type="radio" name="fan-mode" value="choice" />离散选项</label>
+                    <label><input type="radio" name="fan-mode" value="fail" />菜单加载失败</label>
                   </fieldset>
                   <div class="stage-actions">
-                    <button class="text" id="fan-respawn" type="button">respawn</button>
-                    <button class="text" id="fan-pin" type="button" disabled>pin</button>
+                    <button class="text" id="fan-respawn" type="button">重新创建</button>
+                    <button class="text" id="fan-pin" type="button" disabled>固定</button>
                   </div>
                   <p class="note">
-                    Drag the dashed knob. While choosing, cross sectors and push through the rim to take a dimension. While tuning, angle crosses graduations or
-                    sectors and distance crosses 10% steps. A continuous bed tracks the knob the whole time. Release to start realizing, then pin. Double click
-                    the knob to delete it.
+                    拖动虚线旋钮，越过候选扇区的弧边选定维度。调节时，角度决定刻度或扇区，距离按 10%
+                    分档设置强度。持续音随旋钮移动。松开后开始跟踪达成度并固定，双击可移除。
                   </p>
                 </aside>
               </div>
               <figcaption>
-                future knob · fan hud
-                <small
-                  >Every continuous parameter has its own sound: candidate, graduation, sector, ruler, and the drag bed. Pin plays the confirmation and delete
-                  plays the shared removal sound.</small
-                >
+                续写旋钮 · 扇形仪表
+                <small>候选项、刻度、扇区、强度标尺和拖动都有各自的声音。固定时播放确认音，删除时播放共用的移除音。</small>
               </figcaption>
             </figure>
           </div>
-          <p class="note">
-            Pads play your selected variant. If the toggle is on, they play “a” for events you haven't chosen. The event that fires lights up orange in the list
-            below, so you can see which sound belongs to which action.
-          </p>
+          <p class="note">测试区播放所选音效。开启对应开关时，缺省事件播放 A 方案。触发的事件会在下方列表亮橙色，可用来确认每个动作对应的声音。</p>
         </div>
       </section>
 
@@ -1117,30 +1083,30 @@
 
       const GROUPS = [
         {
-          title: "main knob",
+          title: "主旋钮",
           events: [
             {
               id: "knob.hover",
               voice: "hand",
               role: "haptic",
-              trigger: "Pointer enters the main knob. The outer ring appears and sentences re-weigh by influence.",
+              trigger: "指针进入主旋钮，外圈出现，句子按影响度调整字重。",
               defaults: { scores: SCORES },
               variants: [
                 {
                   id: "a",
-                  name: "ring",
+                  name: "铃音",
                   recipe: "highpass noise 6.5 kHz, 8 ms, quiet",
                   play: (p) => noise({ type: "highpass", f: 6500, q: 0.7, d: 0.008, gain: 0.1, ...P(p) }),
                 },
                 {
                   id: "b",
-                  name: "influence chord",
+                  name: "影响度和弦",
                   recipe: "one 30 ms sine per sentence, 20 ms apart; pitch and level = influence score",
                   play: (p) => p.scores.map((s, i) => tone({ f: note(5 + Math.round(s * 9)), d: 0.03, gain: 0.025 + s * 0.05, ...T(p, i * 0.02) })),
                 },
                 {
                   id: "c",
-                  name: "swell",
+                  name: "渐强",
                   recipe: "sine E4→G#4, 80 ms rise, 120 ms fall (the 200 ms re-weigh)",
                   play: (p) => tone({ f: note(0), to: note(2), a: 0.08, d: 0.12, gain: 0.04, ...P(p) }),
                 },
@@ -1150,23 +1116,23 @@
               id: "knob.grab",
               voice: "hand",
               role: "haptic",
-              trigger: "Pointer down on the main knob.",
+              trigger: "按下主旋钮。",
               variants: [
                 {
                   id: "a",
-                  name: "latch",
+                  name: "扣合",
                   recipe: "two noise clicks 2.2 → 3.2 kHz, 12 ms apart",
                   play: (p) => [click({ f: 2200, gain: 0.35, ...P(p) }), click({ f: 3200, gain: 0.25, ...T(p, 0.012) })],
                 },
                 {
                   id: "b",
-                  name: "pip",
+                  name: "哔声",
                   recipe: "4 kHz click + sine E6 25 ms",
                   play: (p) => [click({ f: 4000, gain: 0.15, ...P(p) }), tone({ f: note(10), d: 0.025, gain: 0.1, ...P(p) })],
                 },
                 {
                   id: "c",
-                  name: "thock",
+                  name: "叩击",
                   recipe: "sine 170→95 Hz 50 ms + 1.8 kHz click",
                   play: (p) => [tone({ f: 170, to: 95, d: 0.05, gain: 0.3, ...P(p) }), click({ f: 1800, gain: 0.2, ...P(p) })],
                 },
@@ -1176,21 +1142,21 @@
               id: "knob.release",
               voice: "hand",
               role: "haptic",
-              trigger: "Pointer up after a drag. The knob lets go.",
+              trigger: "拖动后松开主旋钮。",
               variants: [
                 {
                   id: "a",
-                  name: "latch back",
+                  name: "回扣",
                   recipe: "two noise clicks 3.2 → 2.2 kHz, 12 ms apart",
                   play: (p) => [click({ f: 3200, gain: 0.25, ...P(p) }), click({ f: 2200, gain: 0.3, ...T(p, 0.012) })],
                 },
                 {
                   id: "b",
-                  name: "low pip",
+                  name: "低音哔声",
                   recipe: "3 kHz click + sine G#5 30 ms",
                   play: (p) => [click({ f: 3000, gain: 0.1, ...P(p) }), tone({ f: note(7), d: 0.03, gain: 0.08, ...P(p) })],
                 },
-                { id: "c", name: "soft thock", recipe: "sine 130→80 Hz 40 ms", play: (p) => tone({ f: 130, to: 80, d: 0.04, gain: 0.2, ...P(p) }) },
+                { id: "c", name: "轻叩", recipe: "sine 130→80 Hz 40 ms", play: (p) => tone({ f: 130, to: 80, d: 0.04, gain: 0.2, ...P(p) }) },
               ],
             },
             {
@@ -1199,7 +1165,7 @@
               role: "haptic",
               continuous: true,
               trigger:
-                "While dragging, the caret crosses a word: forward reveals it, back scrubs it away. This is the most frequent sound in the app, so every option is quiet, pitch-stable and under 10 ms, and it gets softer as you drag faster. At most one plays per 30 ms. Vertical steps and the column edge make no sound.",
+                "拖动经过一个词时，向前展开它，向后收起它。此音效最常播放，音高固定，时长不足 10ms，拖动越快声音越轻。每 30ms 最多响一次。垂直移动和栏边无音效。",
               defaults: { dir: 1, speed: 0.3 },
               demo: (fire) => {
                 let t = 0
@@ -1210,25 +1176,25 @@
               variants: [
                 {
                   id: "a",
-                  name: "hush tick",
+                  name: "轻响",
                   recipe: "bandpass noise, Q 2, 3 ms, very quiet; 2.4 kHz forward, 1.8 kHz back; up to −6 dB softer at full drag speed",
                   play: (p) => noise({ f: p.dir > 0 ? 2400 : 1800, q: 2, d: 0.003, gain: 0.1 * wordDamp(p), ...P(p) }),
                 },
                 {
                   id: "b",
-                  name: "felt",
+                  name: "毡面轻响",
                   recipe: "lowpass noise 5 ms, like a fingertip on paper; 1.2 kHz forward, 800 Hz back; softer when fast",
                   play: (p) => noise({ type: "lowpass", f: p.dir > 0 ? 1200 : 800, q: 0.7, d: 0.005, gain: 0.12 * wordDamp(p), ...P(p) }),
                 },
                 {
                   id: "c",
-                  name: "pip",
+                  name: "哔声",
                   recipe: "plain sine 8 ms, barely there; E6 forward, B5 back (a fourth down); softer when fast",
                   play: (p) => tone({ f: p.dir > 0 ? note(10) : note(8), a: 0.001, d: 0.008, gain: 0.02 * wordDamp(p), ...P(p) }),
                 },
                 {
                   id: "d",
-                  name: "whisper",
+                  name: "耳语声",
                   recipe: "the model's FM voice at minimum: fixed pitch, index 0.4, 8 ms; E7 forward, B6 back; softer when fast",
                   play: (p) => fm({ f: p.dir > 0 ? note(15) : note(13), index: 0.4, d: 0.008, gain: 0.012 * wordDamp(p), ...P(p) }),
                 },
@@ -1238,12 +1204,11 @@
               id: "hold.sweep",
               voice: "hand",
               role: "state",
-              trigger:
-                "A press stays still for 100 ms and the 250 ms orange sweep fills the knob. Options a, c and d build to a punch exactly when the sweep completes and the knob spawns (with hold.spawn). If the pointer moves before that, the whole sound, punch included, is cut off.",
+              trigger: "按住不动 100ms 后，橙色填充动画持续 250ms。A、C、D 在动画结束并创建旋钮时响起重音，提前移动指针会中断整个声音。",
               variants: [
                 {
                   id: "a",
-                  name: "climb + thump",
+                  name: "上行与重音",
                   recipe:
                     "5 soft sine pips climbing E5 → E6, speeding up and swelling gently, then a quiet 110→60 Hz thump with a faint click at the peak; 20% reverb. A lead-in to the menu, kept under hold.spawn",
                   play: (p) => [
@@ -1256,7 +1221,7 @@
                 },
                 {
                   id: "b",
-                  name: "ratchet",
+                  name: "棘轮",
                   recipe: "7 clicks speeding up over 250 ms, 1.8 → 3.6 kHz, growing louder",
                   play: (p) =>
                     Array.from({ length: 7 }, (_, i) =>
@@ -1265,7 +1230,7 @@
                 },
                 {
                   id: "c",
-                  name: "swell + thump",
+                  name: "渐强与重音",
                   recipe:
                     "bandpass noise swells 400 Hz → 3 kHz over 250 ms (crescendo), then a 150→55 Hz kick + 2.4 kHz click at the peak; 35% reverb on the hit",
                   play: (p) => [
@@ -1276,7 +1241,7 @@
                 },
                 {
                   id: "d",
-                  name: "rise + stab",
+                  name: "上行与短击",
                   recipe:
                     "triangle E5 → E6 grows over 250 ms, then a sine stab E6 + B6 with a 90 Hz body at the peak; 40% reverb, the tail rings past the spawn",
                   play: (p) => [
@@ -1292,11 +1257,11 @@
               id: "hold.spawn",
               voice: "hand",
               role: "attention",
-              trigger: "The sweep completes and a dashed future knob appears under the pointer. The removal sound mirrors this one.",
+              trigger: "填充动画结束后，指针处出现虚线续写旋钮。移除音效与此相呼应。",
               variants: [
                 {
                   id: "a",
-                  name: "dash dash",
+                  name: "双短音",
                   recipe: "two airy ticks 45 ms apart (dashed = provisional), sine G#6 on the second",
                   play: (p) => [
                     noise({ type: "highpass", f: 5000, d: 0.006, gain: 0.18, ...P(p) }),
@@ -1306,13 +1271,13 @@
                 },
                 {
                   id: "b",
-                  name: "pop",
+                  name: "弹响",
                   recipe: "sine E7→E6 50 ms + 3.5 kHz click",
                   play: (p) => [tone({ f: note(15), to: note(10), d: 0.05, gain: 0.12, ...P(p) }), click({ f: 3500, gain: 0.2, ...P(p) })],
                 },
                 {
                   id: "c",
-                  name: "bloom",
+                  name: "渐开",
                   recipe: "sine E6 + E7, 120 ms tails, 20 ms apart",
                   play: (p) => [
                     tone({ f: note(10), a: 0.01, d: 0.12, gain: 0.07, ...P(p) }),
@@ -1325,18 +1290,18 @@
               id: "knob.expand",
               voice: "hand",
               role: "attention",
-              trigger: "Double click the knob to reveal attention boxes around keywords.",
+              trigger: "双击主旋钮，显示关键词周围的关注框。",
               defaults: { count: 4 },
               variants: [
                 {
                   id: "a",
-                  name: "cascade",
+                  name: "连续下落",
                   recipe: "one rising sine per box, 45 ms apart",
                   play: (p) => Array.from({ length: p.count }, (_, i) => tone({ f: note(8 + i * 2), d: 0.03, gain: 0.07, ...T(p, i * 0.045) })),
                 },
                 {
                   id: "b",
-                  name: "shimmer",
+                  name: "颤闪",
                   recipe: "highpass air 7 kHz + sines E6, G#6, 250 ms",
                   play: (p) => [
                     noise({ type: "highpass", f: 7000, a: 0.04, d: 0.22, gain: 0.06, ...P(p) }),
@@ -1346,7 +1311,7 @@
                 },
                 {
                   id: "c",
-                  name: "layers",
+                  name: "分层",
                   recipe: "one click per box, each heavier, like overlapping shades",
                   play: (p) => Array.from({ length: p.count }, (_, i) => click({ f: 2000, gain: 0.1 + i * 0.08, ...T(p, i * 0.05) })).flat(),
                 },
@@ -1356,24 +1321,24 @@
               id: "knob.collapse",
               voice: "hand",
               role: "attention",
-              trigger: "Double click again to detach every box and future knob.",
+              trigger: "再次双击，移除所有关注框和续写旋钮。",
               defaults: { count: 4 },
               variants: [
                 {
                   id: "a",
-                  name: "descend",
+                  name: "下降音",
                   recipe: "sines G#6, C#6, E5, 35 ms apart",
                   play: (p) => [12, 9, 5].map((n, i) => tone({ f: note(n), d: 0.03, gain: 0.07, ...T(p, i * 0.035) })),
                 },
                 {
                   id: "b",
-                  name: "remove × n",
+                  name: "移除 × 数量",
                   recipe: "the selected removal sound once per detached item, 50 ms apart, so a bulk removal sounds like many single ones",
                   play: (p) => Array.from({ length: p.count }, (_, i) => removeVariant().play({ ...T(p, i * 0.05), amp: (p.amp ?? 1) * (1 - i * 0.12) })),
                 },
                 {
                   id: "c",
-                  name: "descend + dash",
+                  name: "下降音与短音",
                   recipe: "descend from a, closed by the removal sound's two dashes",
                   play: (p) => [...[12, 9, 5].map((n, i) => tone({ f: note(n), d: 0.03, gain: 0.07, ...T(p, i * 0.035) })), removeVariant().play(T(p, 0.12))],
                 },
@@ -1382,33 +1347,32 @@
           ],
         },
         {
-          title: "model",
+          title: "模型",
           events: [
             {
               id: "menu.loading",
               voice: "model",
               role: "state",
               continuous: true,
-              trigger:
-                "A new future knob is waiting for its dimension menu. The dashed ring fills orange over about 700 ms. The sound stops when the menu arrives.",
+              trigger: "续写旋钮在等待维度菜单。虚线圆环在约 700ms 内填充橙色，菜单出现时声音停止。",
               defaults: { dur: 0.7 },
               variants: [
                 {
                   id: "a",
-                  name: "warble",
+                  name: "颤音",
                   recipe: "sine 1.3 kHz, 14 Hz square vibrato ±180 Hz, very quiet",
                   play: (p) => warble({ f: 1320, rate: 14, depth: 180, d: p.dur, gain: 0.02, ...P(p) }),
                 },
                 {
                   id: "b",
-                  name: "scan",
+                  name: "扫描音",
                   recipe: "FM ticks at 12 Hz, alternating E6 / G#6, very quiet",
                   play: (p) =>
                     Array.from({ length: Math.floor(p.dur * 12) }, (_, i) => fm({ f: note(i % 2 ? 12 : 10), d: 0.012, gain: 0.02, ...T(p, i / 12) })),
                 },
                 {
                   id: "c",
-                  name: "breath riser",
+                  name: "渐强气声",
                   recipe: "bandpass noise 800 Hz → 3.2 kHz, Q 10, over the load",
                   play: (p) => noise({ f: 800, to: 3200, q: 10, a: p.dur, d: 0.03, gain: 0.12, ...P(p) }),
                 },
@@ -1418,18 +1382,18 @@
               id: "menu.ready",
               voice: "model",
               role: "attention",
-              trigger: "The menu arrives and dimension names appear around the rim.",
+              trigger: "菜单就绪，维度名称沿弧边显示。",
               variants: [
-                { id: "a", name: "ping", recipe: "FM E7, index 2, 60 ms", play: (p) => fm({ f: note(15), index: 2, d: 0.06, gain: 0.07, ...P(p) }) },
+                { id: "a", name: "提示音", recipe: "FM E7, index 2, 60 ms", play: (p) => fm({ f: note(15), index: 2, d: 0.06, gain: 0.07, ...P(p) }) },
                 {
                   id: "b",
-                  name: "two up",
+                  name: "两声上行",
                   recipe: "FM G#6 then B6, 40 ms apart",
                   play: (p) => [fm({ f: note(12), d: 0.03, ...P(p) }), fm({ f: note(13), d: 0.04, ...T(p, 0.04) })],
                 },
                 {
                   id: "c",
-                  name: "latch",
+                  name: "扣合",
                   recipe: "3 kHz click + FM E6",
                   play: (p) => [click({ f: 3000, gain: 0.15, ...P(p) }), fm({ f: note(10), d: 0.03, gain: 0.07, ...P(p) })],
                 },
@@ -1439,11 +1403,11 @@
               id: "menu.failed",
               voice: "model",
               role: "attention",
-              trigger: "No menu came back and the future knob is removed.",
+              trigger: "菜单加载失败，续写旋钮被移除。",
               variants: [
                 {
                   id: "a",
-                  name: "buzz",
+                  name: "嗡声",
                   recipe: "square 196 Hz 50 ms, twice",
                   play: (p) => [
                     tone({ f: 196, type: "square", d: 0.05, gain: 0.025, ...P(p) }),
@@ -1452,7 +1416,7 @@
                 },
                 {
                   id: "b",
-                  name: "fall",
+                  name: "下落",
                   recipe: "FM G#5 then G#4",
                   play: (p) => [fm({ f: note(7), d: 0.04, ...P(p) }), fm({ f: note(2), d: 0.08, ...T(p, 0.07) })],
                 },
@@ -1463,25 +1427,25 @@
               voice: "model",
               role: "state",
               continuous: true,
-              trigger: "A realization score arrives for the sentence under the knob, and the fill moves over 300 ms. Pitch tells you the score.",
+              trigger: "收到旋钮所在句子的达成度后，填充量在 300ms 内变化。音高对应分数。",
               defaults: { score: 0.6 },
               demo: (fire) => [0.1, 0.25, 0.4, 0.52, 0.63, 0.71].forEach((score, i) => fire({ score, t: i * 0.45 })),
               variants: [
                 {
                   id: "a",
-                  name: "score blip",
+                  name: "评分提示音",
                   recipe: "FM 40 ms; pitch = score across two octaves",
                   play: (p) => fm({ f: note(5 + Math.round(p.score * 10)), d: 0.04, gain: 0.06, ...P(p) }),
                 },
                 {
                   id: "b",
-                  name: "tick + pitch",
+                  name: "轻响与音高",
                   recipe: "2.6 kHz click + short FM at the score pitch",
                   play: (p) => [click({ f: 2600, gain: 0.12, ...P(p) }), fm({ f: note(5 + Math.round(p.score * 10)), d: 0.015, gain: 0.04, ...P(p) })],
                 },
                 {
                   id: "c",
-                  name: "fill glide",
+                  name: "填充滑音",
                   recipe: "FM glides from E5 to the score pitch over 300 ms, matching the fill",
                   play: (p) => fm({ f: note(5), to: note(5 + Math.round(p.score * 10)), glide: SETTLE, a: 0.01, d: SETTLE, gain: 0.04, index: 0.6, ...P(p) }),
                 },
@@ -1490,27 +1454,27 @@
           ],
         },
         {
-          title: "future knob",
+          title: "续写旋钮",
           events: [
             {
               id: "fan.candidate",
               voice: "hand",
               role: "haptic",
               continuous: true,
-              trigger: "While choosing, the knob crosses into another dimension's sector.",
+              trigger: "选择时，旋钮跨入另一个维度的扇区。",
               defaults: { index: 2 },
               demo: (fire) => [0, 1, 2, 3, 4, 3, 2].forEach((index, i) => fire({ index, t: i * 0.14 })),
               variants: [
                 {
                   id: "a",
-                  name: "named pitch",
+                  name: "指定音高",
                   recipe: "faint click + sine; each sector has its own pitch, so names become learnable",
                   play: (p) => [click({ f: 2400, d: 0.003, gain: 0.12, ...P(p) }), tone({ f: note(5 + p.index * 2), d: 0.02, gain: 0.06, ...P(p) })],
                 },
-                { id: "b", name: "detent", recipe: "2.6 kHz click 5 ms", play: (p) => click({ f: 2600, d: 0.005, gain: 0.3, ...P(p) }) },
+                { id: "b", name: "卡位", recipe: "2.6 kHz click 5 ms", play: (p) => click({ f: 2600, d: 0.005, gain: 0.3, ...P(p) }) },
                 {
                   id: "c",
-                  name: "breath",
+                  name: "气声",
                   recipe: "narrow noise band at the sector pitch, 30 ms (dashed = breathy)",
                   play: (p) => noise({ f: note(10 + p.index * 2), q: 14, d: 0.03, gain: 0.6, ...P(p) }),
                 },
@@ -1520,11 +1484,11 @@
               id: "fan.take",
               voice: "hand",
               role: "attention",
-              trigger: "The knob is pushed through the rim, the dimension is taken, and the ring turns solid.",
+              trigger: "旋钮越过弧边，确认维度，圆环变为实线。",
               variants: [
                 {
                   id: "a",
-                  name: "lock",
+                  name: "锁定",
                   recipe: "latch clicks, then sines E6 → C#7",
                   play: (p) => [
                     click({ f: 1800, gain: 0.3, ...P(p) }),
@@ -1535,13 +1499,13 @@
                 },
                 {
                   id: "b",
-                  name: "thunk",
+                  name: "闷响",
                   recipe: "sine 180→120 Hz 60 ms + 2.4 kHz click",
                   play: (p) => [tone({ f: 180, to: 120, d: 0.06, gain: 0.3, ...P(p) }), click({ f: 2400, gain: 0.25, ...P(p) })],
                 },
                 {
                   id: "c",
-                  name: "breath → tone",
+                  name: "气声 → 音调",
                   recipe: "airy tick turns into sines E6 + E7 (dashed → solid)",
                   play: (p) => [
                     noise({ type: "highpass", f: 5000, d: 0.006, gain: 0.15, ...P(p) }),
@@ -1556,7 +1520,7 @@
               voice: "hand",
               role: "haptic",
               continuous: true,
-              trigger: "While tuning a scale, the angle crosses one of 40 graduations. Every 10th is a major one.",
+              trigger: "调节连续刻度时，旋钮角度越过 40 道刻度中的一道，每十道有一道主刻度。",
               defaults: { index: 10, major: true },
               demo: (fire) => {
                 for (let i = 0; i <= 40; i++) fire({ index: i, major: i % 10 === 0, t: i * 0.025 })
@@ -1564,7 +1528,7 @@
               variants: [
                 {
                   id: "a",
-                  name: "pitched ruler",
+                  name: "有音高的标尺",
                   recipe: "sine 12 ms; pitch sweeps 330 → 1320 Hz across the fan, so the pitch shows the position",
                   play: (p) => [
                     tone({ f: 330 * 2 ** ((p.index / 40) * 2), d: 0.012, gain: p.major ? 0.07 : 0.03, ...P(p) }),
@@ -1573,7 +1537,7 @@
                 },
                 {
                   id: "b",
-                  name: "detent",
+                  name: "卡位",
                   recipe: "minor 3.4 kHz click 3 ms; major 2.4 kHz click + sine E6",
                   play: (p) => [
                     click({ f: p.major ? 2400 : 3400, d: p.major ? 0.005 : 0.003, gain: p.major ? 0.3 : 0.1, ...P(p) }),
@@ -1582,7 +1546,7 @@
                 },
                 {
                   id: "c",
-                  name: "majors only",
+                  name: "仅主刻度",
                   recipe: "silent on minor ticks; majors = click + sine climbing E5 → E7",
                   play: (p) =>
                     p.major
@@ -1596,19 +1560,19 @@
               voice: "hand",
               role: "haptic",
               continuous: true,
-              trigger: "While tuning a choice, the angle crosses into another option's sector (the 3px orange rim).",
+              trigger: "调节离散选项时，旋钮角度进入另一扇区，该扇区以 3px 橙色弧边标记。",
               defaults: { index: 1 },
               demo: (fire) => [0, 1, 2, 1].forEach((index, i) => fire({ index, t: i * 0.25 })),
               variants: [
                 {
                   id: "a",
-                  name: "notch + pitch",
+                  name: "刻度与音高",
                   recipe: "1.8 kHz click + sine; each option has its own pitch",
                   play: (p) => [click({ f: 1800, gain: 0.3, ...P(p) }), tone({ f: note(5 + p.index * 3), d: 0.04, gain: 0.07, ...P(p) })],
                 },
                 {
                   id: "b",
-                  name: "heavy notch",
+                  name: "重刻度",
                   recipe: "1.2 kHz click + sine 200 Hz 20 ms",
                   play: (p) => [click({ f: 1200, gain: 0.4, ...P(p) }), tone({ f: 200, d: 0.02, gain: 0.2, ...P(p) })],
                 },
@@ -1619,7 +1583,7 @@
               voice: "hand",
               role: "haptic",
               continuous: true,
-              trigger: "Distance crosses a 10% strength step, one of the ticks on the link.",
+              trigger: "旋钮距离跨过一档 10% 的强度，对应连线上的一道刻度。",
               defaults: { step: 5, dir: 1 },
               demo: (fire) => {
                 let t = 0
@@ -1630,7 +1594,7 @@
               variants: [
                 {
                   id: "a",
-                  name: "weight",
+                  name: "重量感",
                   recipe: "2 kHz click; level climbs with strength; 100% adds a 110 Hz body",
                   play: (p) => [
                     click({ f: 2000, d: 0.004, gain: 0.06 + p.step * 0.03, ...P(p) }),
@@ -1639,7 +1603,7 @@
                 },
                 {
                   id: "b",
-                  name: "rising",
+                  name: "渐高",
                   recipe: "click + sine; pitch climbs with strength, 50% and 100% held longer",
                   play: (p) => [
                     click({ f: 2800, gain: 0.1, ...P(p) }),
@@ -1648,7 +1612,7 @@
                 },
                 {
                   id: "c",
-                  name: "halves only",
+                  name: "仅半程",
                   recipe: "silent except at 50% and 100%",
                   play: (p) =>
                     p.step % 5 === 0
@@ -1663,7 +1627,7 @@
               role: "haptic",
               continuous: true,
               bed: true,
-              trigger: "Plays for the whole drag of a future knob. Its color follows angle (position) and distance (strength), and its level follows speed.",
+              trigger: "拖动续写旋钮时持续播放。音色随角度和距离变化，音量随速度变化。",
               demo: (fire) => {
                 const b = fire({})
                 const t0 = performance.now()
@@ -1683,7 +1647,7 @@
               variants: [
                 {
                   id: "a",
-                  name: "pulse train",
+                  name: "连续脉冲",
                   recipe: "click train at 5–30 Hz by strength, 1.2–3.6 kHz by angle, louder with speed (a geiger counter)",
                   play: () =>
                     bed(() => {
@@ -1707,7 +1671,7 @@
                 },
                 {
                   id: "b",
-                  name: "friction",
+                  name: "摩擦声",
                   recipe: "looped noise; band 500–3500 Hz by angle, Q tightens with strength, level = speed (silent at rest)",
                   play: () =>
                     bed((c) => {
@@ -1736,7 +1700,7 @@
                 },
                 {
                   id: "c",
-                  name: "theremin",
+                  name: "特雷门琴",
                   recipe: "sine 330–1320 Hz by angle, lowpass opens with strength, faint hum that swells with speed",
                   play: () =>
                     bed((c) => {
@@ -1770,11 +1734,11 @@
               id: "fan.release",
               voice: "hand",
               role: "state",
-              trigger: "Release while tuning. The control is committed and realization starts, so the hand passes control to the model.",
+              trigger: "调节后松开，应用设定并开始跟踪达成度。",
               variants: [
                 {
                   id: "a",
-                  name: "hand-off",
+                  name: "交接",
                   recipe: "latch clicks down, then FM E6 (hand → model)",
                   play: (p) => [
                     click({ f: 3000, gain: 0.2, ...P(p) }),
@@ -1784,7 +1748,7 @@
                 },
                 {
                   id: "b",
-                  name: "sine → fm",
+                  name: "正弦音 → FM 音",
                   recipe: "sine E6, then FM E7 at 50 ms",
                   play: (p) => [tone({ f: note(10), d: 0.03, gain: 0.08, ...P(p) }), fm({ f: note(15), d: 0.03, gain: 0.05, ...T(p, 0.05) })],
                 },
@@ -1794,12 +1758,11 @@
               id: "future.pin",
               voice: "settled",
               role: "attention",
-              trigger:
-                "The control is realized and the knob travels 600 ms to its margin pin. The 600 ms trip itself is silent; the sound is only the moment it settles, timed to the landing and panned to the margin. It is the only resolved chord on the board, a live control becoming a stable fact.",
+              trigger: "目标达成后，旋钮用 600ms 移到页边。移动过程保持静音，落位时从对应页边响起收束和弦。",
               variants: [
                 {
                   id: "a",
-                  name: "resolve",
+                  name: "解决和弦",
                   recipe: "sine B6, then E7 70 ms later (a fourth up, resolved), 300 ms tail",
                   play: (p) => [
                     tone({ f: note(13), a: 0.003, d: 0.1, gain: 0.06, ...landing(p) }),
@@ -1808,7 +1771,7 @@
                 },
                 {
                   id: "b",
-                  name: "stabilize",
+                  name: "稳定音",
                   recipe: "latch click; sine E6 whose last bit of wobble (±30 Hz) dies within 80 ms, with B6 a fifth above; 400 ms tails",
                   play: (p) => {
                     const c = ac()
@@ -1834,7 +1797,7 @@
                 },
                 {
                   id: "c",
-                  name: "lock-in",
+                  name: "确认锁定",
                   recipe: "latch clicks 1.8 → 3 kHz, then a quick rising E6-G#6-B6 arpeggio of sines, 40 ms apart, 300 ms tails",
                   play: (p) => [
                     click({ f: 1800, gain: 0.25, ...landing(p) }),
@@ -1844,7 +1807,7 @@
                 },
                 {
                   id: "d",
-                  name: "anchor",
+                  name: "锚定",
                   recipe: "110 Hz body + 2 kHz click, with a held sine octave E6/E7, 400 ms (grounded)",
                   play: (p) => [
                     tone({ f: 110, d: 0.06, gain: 0.3, ...landing(p) }),
@@ -1858,38 +1821,38 @@
           ],
         },
         {
-          title: "attention boxes",
+          title: "关注框",
           events: [
             {
               id: "box.hover",
               voice: "hand",
               role: "haptic",
-              trigger: "The pointer moves onto a box. Its keyword turns orange and the other boxes recede.",
+              trigger: "指针进入关注框，关键词变橙，其他框变暗。",
               variants: [
                 {
                   id: "a",
-                  name: "air",
+                  name: "气流",
                   recipe: "highpass noise 7 kHz, 6 ms",
                   play: (p) => noise({ type: "highpass", f: 7000, q: 0.7, d: 0.006, gain: 0.08, ...P(p) }),
                 },
-                { id: "b", name: "glint", recipe: "sine E7, 12 ms, very quiet", play: (p) => tone({ f: note(15), d: 0.012, gain: 0.025, ...P(p) }) },
+                { id: "b", name: "闪音", recipe: "sine E7, 12 ms, very quiet", play: (p) => tone({ f: note(15), d: 0.012, gain: 0.025, ...P(p) }) },
               ],
             },
             {
               id: "box.grab",
               voice: "hand",
               role: "haptic",
-              trigger: "Pointer down on a box to start moving its keyword.",
+              trigger: "按住关注框，开始移动关键词。",
               variants: [
                 {
                   id: "a",
-                  name: "latch",
+                  name: "扣合",
                   recipe: "clicks 2 → 2.8 kHz, 12 ms apart",
                   play: (p) => [click({ f: 2000, gain: 0.3, ...P(p) }), click({ f: 2800, gain: 0.2, ...T(p, 0.012) })],
                 },
                 {
                   id: "b",
-                  name: "thock",
+                  name: "叩击",
                   recipe: "sine 200→120 Hz 40 ms + click",
                   play: (p) => [tone({ f: 200, to: 120, d: 0.04, gain: 0.25, ...P(p) }), click({ f: 2200, gain: 0.15, ...P(p) })],
                 },
@@ -1900,7 +1863,7 @@
               voice: "hand",
               role: "haptic",
               continuous: true,
-              trigger: "While dragging a box, the keyword jumps to the word under the pointer.",
+              trigger: "拖动关注框时，关键词切换为指针下方的词。",
               defaults: { dir: 1, index: 4 },
               demo: (fire) => {
                 let t = 0
@@ -1908,16 +1871,16 @@
                 for (let i = 0; i < 3; i++) (fire({ dir: -1, index: 7 - i, t }), (t += 0.12))
               },
               variants: [
-                { id: "a", name: "detent", recipe: "2.8 kHz click 4 ms", play: (p) => click({ f: 2800, d: 0.004, gain: 0.25, ...P(p) }) },
+                { id: "a", name: "卡位", recipe: "2.8 kHz click 4 ms", play: (p) => click({ f: 2800, d: 0.004, gain: 0.25, ...P(p) }) },
                 {
                   id: "b",
-                  name: "word pitch",
+                  name: "逐词音高",
                   recipe: "click + sine; pitch follows the word index",
                   play: (p) => [click({ f: 2400, gain: 0.1, ...P(p) }), tone({ f: note(5 + (p.index % 10)), d: 0.015, gain: 0.05, ...P(p) })],
                 },
                 {
                   id: "c",
-                  name: "slide",
+                  name: "滑音",
                   recipe: "narrow noise 20 ms; 2.4 kHz forward, 1.8 kHz back",
                   play: (p) => noise({ f: p.dir > 0 ? 2400 : 1800, q: 10, d: 0.02, gain: 0.4, ...P(p) }),
                 },
@@ -1927,23 +1890,23 @@
               id: "box.drop",
               voice: "hand",
               role: "haptic",
-              trigger: "Release a box. The keyword settles where it is.",
+              trigger: "松开关注框，关键词停在当前位置。",
               variants: [
                 {
                   id: "a",
-                  name: "latch back",
+                  name: "回扣",
                   recipe: "clicks 2.8 → 2 kHz",
                   play: (p) => [click({ f: 2800, gain: 0.2, ...P(p) }), click({ f: 2000, gain: 0.25, ...T(p, 0.012) })],
                 },
                 {
                   id: "b",
-                  name: "seat",
+                  name: "落位",
                   recipe: "sine 220 Hz 40 ms + click",
                   play: (p) => [tone({ f: 220, d: 0.04, gain: 0.15, ...P(p) }), click({ f: 2000, gain: 0.15, ...P(p) })],
                 },
                 {
                   id: "c",
-                  name: "settle",
+                  name: "收束",
                   recipe: "click + sine E5, 200 ms tail",
                   play: (p) => [click({ f: 2200, gain: 0.2, ...P(p) }), tone({ f: note(5), a: 0.01, d: 0.2, gain: 0.04, ...P(p) })],
                 },
@@ -1953,11 +1916,11 @@
               id: "box.create",
               voice: "hand",
               role: "attention",
-              trigger: "A text selection becomes a new box.",
+              trigger: "选中的文字成为新的关注框。",
               variants: [
                 {
                   id: "a",
-                  name: "stamp",
+                  name: "重落音",
                   recipe: "click, then sines E6 → C#7",
                   play: (p) => [
                     click({ f: 2400, gain: 0.2, ...P(p) }),
@@ -1967,7 +1930,7 @@
                 },
                 {
                   id: "b",
-                  name: "swish",
+                  name: "掠过声",
                   recipe: "bandpass noise 1 → 3 kHz 100 ms, click at the end",
                   play: (p) => [noise({ f: 1000, to: 3000, q: 2, d: 0.1, gain: 0.15, ...P(p) }), click({ f: 3000, gain: 0.2, ...T(p, 0.1) })],
                 },
@@ -1976,18 +1939,17 @@
           ],
         },
         {
-          title: "removal",
+          title: "移除",
           events: [
             {
               id: "remove",
               voice: "hand",
               role: "attention",
-              trigger:
-                "One sound for every deletion: double clicking a box, double clicking a future knob, and (optionally, via collapse b/c) detaching everything. It mirrors hold.spawn's two dashes, played outward and falling.",
+              trigger: "双击移除关注框或续写旋钮时播放同一个音效。全部移除也可通过 B、C 折叠方案播放。与创建时的两个短音呼应，但音高下降。",
               variants: [
                 {
                   id: "a",
-                  name: "dash out",
+                  name: "渐弱短音",
                   recipe: "two airy highpass ticks, 5 → 3.5 kHz, 40 ms apart, the second quieter",
                   play: (p) => [
                     noise({ type: "highpass", f: 5000, d: 0.006, gain: 0.18, ...P(p) }),
@@ -1996,7 +1958,7 @@
                 },
                 {
                   id: "b",
-                  name: "dash out + fall",
+                  name: "渐弱短音与下降音",
                   recipe: "spawn played backwards: G#6 sine falls to G#5 under the first dash, then the second dash, quieter",
                   play: (p) => [
                     noise({ type: "highpass", f: 5000, d: 0.006, gain: 0.16, ...P(p) }),
@@ -2006,7 +1968,7 @@
                 },
                 {
                   id: "c",
-                  name: "dash in reverse",
+                  name: "倒放短音",
                   recipe: "two airy ticks with reversed envelopes (8 ms swell, hard cut), 5 → 3.5 kHz, like being drawn away",
                   play: (p) => [
                     noise({ type: "highpass", f: 5000, a: 0.008, d: 0.002, gain: 0.16, ...P(p) }),
@@ -2015,7 +1977,7 @@
                 },
                 {
                   id: "d",
-                  name: "single dash",
+                  name: "单短音",
                   recipe: "one airy tick at 4 kHz, 8 ms, the smallest possible removal",
                   play: (p) => noise({ type: "highpass", f: 4000, d: 0.008, gain: 0.18, ...P(p) }),
                 },
@@ -2056,7 +2018,7 @@
           const row = document.createElement("div")
           row.className = "event"
           row.dataset.id = ev.id
-          const tags = [ev.voice, ev.role, ev.continuous && "continuous"].filter(Boolean)
+          const tags = [ev.voice, ev.role, ev.continuous && "持续"].filter(Boolean)
           row.innerHTML = `
             <div class="ev-head">
               <b>${ev.id} <i></i></b>
@@ -2066,7 +2028,7 @@
             <div class="variants">${ev.variants
               .map(
                 (v) => `<div class="variant" data-v="${v.id}">
-                  <button class="pick" type="button" aria-label="select ${ev.id} ${v.id}"></button>
+                  <button class="pick" type="button" aria-label="选择 ${ev.id} ${v.id}"></button>
                   <button class="play" type="button"><span><span class="vid">▶ ${v.id}</span> · ${v.name}</span><small>${v.recipe}</small></button>
                 </div>`,
               )
@@ -2103,7 +2065,7 @@
         const row = $(`.event[data-id="${id}"]`)
         const chip = row && $(`.variant[data-v="${vid}"]`, row)
         const last = $("#last")
-        last.innerHTML = `last <b>${id} · ${vid}</b>`
+        last.innerHTML = `上次播放 <b>${id} · ${vid}</b>`
         for (const el of [row, chip, last]) {
           if (!el) continue
           el.classList.remove("is-firing", "is-playing")
@@ -2462,11 +2424,11 @@
       const LABEL_GAP = 12
       const GRADUATIONS = 40
       const MENU = [
-        { name: "tension", kind: "scale", low: "calm", high: "tense" },
-        { name: "turn", kind: "choice", options: ["resolve", "suspend", "twist"] },
-        { name: "pace", kind: "scale", low: "lingering", high: "brisk" },
-        { name: "voice", kind: "choice", options: ["action", "dialogue", "thought"] },
-        { name: "mood", kind: "scale", low: "dark", high: "light" },
+        { name: "紧张度", kind: "scale", low: "平静", high: "紧张" },
+        { name: "情节走向", kind: "choice", options: ["化解", "留悬念", "反转"] },
+        { name: "节奏", kind: "scale", low: "舒缓", high: "明快" },
+        { name: "叙事方式", kind: "choice", options: ["动作", "对话", "心理活动"] },
+        { name: "氛围", kind: "scale", low: "阴暗", high: "明朗" },
       ]
       const svg = (tag, attrs = {}, parent) => {
         const node = document.createElementNS(NS, tag)
@@ -2485,7 +2447,7 @@
       const indexAt = (count, position) => Math.min(count - 1, Math.floor(position * count))
       const valueOf = (dim, position) =>
         dim.kind === "scale" ? `${position < 0.5 ? dim.low : dim.high} · ${position.toFixed(2)}` : dim.options[indexAt(dim.options.length, position)]
-      const previewOf = (dim) => `${dim.name}: ${dim.kind === "scale" ? `${dim.low} ↔ ${dim.high}` : dim.options.join(" · ")}`
+      const previewOf = (dim) => `${dim.name}：${dim.kind === "scale" ? `${dim.low} ↔ ${dim.high}` : dim.options.join(" · ")}`
 
       function labelAt(g, c, swing, r, content, selected) {
         const p = onFan(c, swing, r)
@@ -2641,7 +2603,7 @@
         } else {
           const value =
             fan.dim.kind === "scale" ? (fan.position < 0.5 ? fan.dim.low : fan.dim.high) : fan.dim.options[indexAt(fan.dim.options.length, fan.position)]
-          const realized = fan.realized === undefined ? "" : ` · ${Math.round(fan.realized * 100)}% realized`
+          const realized = fan.realized === undefined ? "" : ` · ${Math.round(fan.realized * 100)}% 达成`
           fanFuture.style.setProperty("--fill", fan.realized ?? fan.strength)
           fanFuture.toggleAttribute("data-tracking", fan.realized !== undefined && !fan.pinned)
           fanLabel.innerHTML = `${fan.dim.name} → ${value} <b>${Math.round(fan.strength * 100)}%${realized}</b>`

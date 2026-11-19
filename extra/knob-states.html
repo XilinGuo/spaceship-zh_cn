@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>text · main knob · buffer states</title>
+    <title>主旋钮 · 缓冲状态</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -303,99 +303,92 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html" aria-current="page">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html" aria-current="page">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html">模块</a>
           <a href="tray-2.html">tmux</a>
-          <a href="tray-3.html">gauges</a>
+          <a href="tray-3.html">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / main knob — buffer states</h1>
-        <p>
-          Whether generated words are waiting past the main knob, shown on the knob itself. It uses only marks the page already has: hairlines, the pip, dashes
-          for "not there yet", fills that show an amount, and orange only while something is changing. Each idea must stay readable alongside every existing
-          state: hover ring, generating arc, holding, and the hollow dragging reticle.
-        </p>
+        <h1>主旋钮 · 缓冲状态</h1>
+        <p>主旋钮直接显示是否还有已生成、尚未展开的文本。三种方案沿用细线、圆点、虚线、填充和橙色等标记，并同时兼容悬停、生成、按住和拖动状态。</p>
       </header>
 
       <section>
-        <h2><b>00</b>live</h2>
+        <h2><b>00</b>互动演示</h2>
         <div class="stack">
           <fieldset id="controls">
-            <label>buffer <input type="range" name="buffer" min="0" max="300" value="120" /><output>120 words</output></label>
-            <label><input type="checkbox" name="generating" /> generating</label>
-            <label><input type="checkbox" name="dragging" /> dragging</label>
-            <label><input type="checkbox" name="hover" /> hover</label>
+            <label>缓冲 <input type="range" name="buffer" min="0" max="300" value="120" /><output>120 词</output></label>
+            <label><input type="checkbox" name="generating" /> 生成中</label>
+            <label><input type="checkbox" name="dragging" /> 拖动中</label>
+            <label><input type="checkbox" name="hover" /> 悬停</label>
           </fieldset>
           <div class="live">
             <figure class="gauge">
               <span class="knob"><i></i></span>
-              <figcaption>01 inner gauge</figcaption>
+              <figcaption>01 内圈仪表</figcaption>
             </figure>
             <figure class="rim">
               <span class="knob"><i></i></span>
-              <figcaption>02 dashed rim</figcaption>
+              <figcaption>02 虚线圆环</figcaption>
             </figure>
             <figure class="lead">
               <span class="knob"><i></i></span>
-              <figcaption>03 lead line</figcaption>
+              <figcaption>03 前导线</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
       <section class="gauge">
-        <h2><b>01</b>inner gauge</h2>
+        <h2><b>01</b>内圈仪表</h2>
         <div class="stack">
-          <p class="note">
-            A 2px arc runs clockwise inside the rim from twelve o'clock, as long as the buffer is full. It is the future knobs' conic fill, cut down to a ring
-            so the knob stays hollow. Empty leaves the plain ring. The arc is white at rest and turns orange while the model writes into it.
-          </p>
+          <p class="note">从圆环顶部顺时针绘制 2px 圆弧，长度随缓冲量变化，保留旋钮的空心造型。缓冲为空时只显示圆环。圆弧静止时为白色，生成时为橙色。</p>
           <table>
             <thead>
               <tr>
                 <th></th>
-                <th>rest</th>
-                <th>hover</th>
-                <th>generating</th>
-                <th>holding</th>
-                <th>dragging</th>
+                <th>静止</th>
+                <th>悬停</th>
+                <th>生成中</th>
+                <th>按住</th>
+                <th>拖动中</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th>empty <small>0 words</small></th>
+                <th>空 <small>0 词</small></th>
                 <td>
                   <span class="knob" style="--b: 0" data-buffer="empty"><i></i></span>
                 </td>
@@ -413,7 +406,7 @@
                 </td>
               </tr>
               <tr>
-                <th>low <small>60 words</small></th>
+                <th>少量 <small>60 词</small></th>
                 <td>
                   <span class="knob" style="--b: 0.2"><i></i></span>
                 </td>
@@ -431,7 +424,7 @@
                 </td>
               </tr>
               <tr>
-                <th>full <small>300 words</small></th>
+                <th>充满 <small>300 词</small></th>
                 <td>
                   <span class="knob" style="--b: 1"><i></i></span>
                 </td>
@@ -465,27 +458,26 @@
       </section>
 
       <section class="rim">
-        <h2><b>02</b>dashed rim</h2>
+        <h2><b>02</b>虚线圆环</h2>
         <div class="stack">
           <p class="note">
-            Binary. While text waits past the knob, the rim is solid. When nothing is left, the rim goes dashed, the same mark this page uses for what is not
-            there yet (future knobs, their links, steering behind the knob). The pip stays solid, so the knob still reads as the caret. Risk: a dashed main knob
-            looks like a 12px future knob, and only its size and the pip set it apart.
+            缓冲有文本时显示实线圆环，缓冲为空时改用虚线，与尚未就绪的续写旋钮及连线一致。中心点保持实心，表示文本位置。虚线主旋钮与 12px
+            续写旋钮较为接近，主要靠大小和中心点区分。
           </p>
           <table>
             <thead>
               <tr>
                 <th></th>
-                <th>rest</th>
-                <th>hover</th>
-                <th>generating</th>
-                <th>holding</th>
-                <th>dragging</th>
+                <th>静止</th>
+                <th>悬停</th>
+                <th>生成中</th>
+                <th>按住</th>
+                <th>拖动中</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th>empty <small>0 words</small></th>
+                <th>空 <small>0 词</small></th>
                 <td>
                   <span class="knob" style="--b: 0" data-buffer="empty"><i></i></span>
                 </td>
@@ -503,7 +495,7 @@
                 </td>
               </tr>
               <tr>
-                <th>low <small>60 words</small></th>
+                <th>少量 <small>60 词</small></th>
                 <td>
                   <span class="knob" style="--b: 0.2"><i></i></span>
                 </td>
@@ -521,7 +513,7 @@
                 </td>
               </tr>
               <tr>
-                <th>full <small>300 words</small></th>
+                <th>充满 <small>300 词</small></th>
                 <td>
                   <span class="knob" style="--b: 1"><i></i></span>
                 </td>
@@ -555,27 +547,26 @@
       </section>
 
       <section class="lead">
-        <h2><b>03</b>lead line</h2>
+        <h2><b>03</b>前导线</h2>
         <div class="stack">
           <p class="note">
-            A hairline leaves the knob's right side, into the text ahead, the same mark as the rail's ruler ticks. Its length shows the buffer: up to 24px for a
-            full 300 words. Empty draws a 7px vertical end stop beside the knob instead, meaning the text ends here. While generating, the line's far end is
-            orange where words are arriving. It is the only idea that shows both empty and how much without touching the knob itself.
+            从旋钮右侧向前画一条和侧栏刻度相同的细线，长度表示缓冲量，300 词时达到 24px。缓冲为空时，旋钮旁显示一条 7px
+            的垂直终点线。生成时，细线末端变橙。这个方案可以同时显示空缓冲和缓冲量，并保留旋钮现有造型。
           </p>
           <table>
             <thead>
               <tr>
                 <th></th>
-                <th>rest</th>
-                <th>hover</th>
-                <th>generating</th>
-                <th>holding</th>
-                <th>dragging</th>
+                <th>静止</th>
+                <th>悬停</th>
+                <th>生成中</th>
+                <th>按住</th>
+                <th>拖动中</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th>empty <small>0 words</small></th>
+                <th>空 <small>0 词</small></th>
                 <td>
                   <span class="knob" style="--b: 0" data-buffer="empty"><i></i></span>
                 </td>
@@ -593,7 +584,7 @@
                 </td>
               </tr>
               <tr>
-                <th>low <small>60 words</small></th>
+                <th>少量 <small>60 词</small></th>
                 <td>
                   <span class="knob" style="--b: 0.2"><i></i></span>
                 </td>
@@ -611,7 +602,7 @@
                 </td>
               </tr>
               <tr>
-                <th>full <small>300 words</small></th>
+                <th>充满 <small>300 词</small></th>
                 <td>
                   <span class="knob" style="--b: 1"><i></i></span>
                 </td>

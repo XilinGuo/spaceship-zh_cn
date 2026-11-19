@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-pointer="custom">
+<html lang="zh-CN" data-pointer="custom">
   <head>
     <meta charset="UTF-8" />
-    <title>text · pointer 2 · ring</title>
+    <title>指针 02 · 圆环</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -346,117 +346,104 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html" aria-current="page">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html" aria-current="page">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html">模块</a>
           <a href="tray-2.html">tmux</a>
-          <a href="tray-3.html">gauges</a>
+          <a href="tray-3.html">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / pointer 2 — ring</h1>
-        <p>
-          A small ring with a center pip, the knobs' own mark, always at the hand's exact position and never reshaped. The way to the nearest interaction is a
-          dashed hairline tether from the ring to that target's nearest edge, fading in as the hand approaches and gone once it touches; meanwhile the target
-          itself wakes. The pointer never jumps to the target: the hand goes there.
-        </p>
+        <h1>指针 02 · 圆环</h1>
+        <p>指针是与旋钮相同的带中心点圆环。虚线连向最近目标的最近边缘，靠近时逐渐显现，接触时消失，目标也随距离接近而亮起。圆环始终跟随鼠标。</p>
         <div style="display: grid; gap: 8px; align-content: start">
           <div class="switch">
-            pointer
-            <button type="button" data-mode="custom" aria-pressed="true">custom</button>
-            <button type="button" data-mode="os" aria-pressed="false">os</button>
+            指针
+            <button type="button" data-mode="custom" aria-pressed="true">自定义</button>
+            <button type="button" data-mode="os" aria-pressed="false">系统</button>
           </div>
         </div>
       </header>
 
       <section>
-        <h2><b>01</b>try</h2>
+        <h2><b>01</b>试一试</h2>
         <div style="display: grid; gap: 12px">
           <div class="stage" id="stage">
             <p class="col" id="col"></p>
-            <button class="knob" id="knob" type="button" aria-label="main knob"></button>
-            <button class="knob future" id="future" type="button" aria-label="future knob">
-              <span>pace: brisk <b>64%</b></span>
+            <button class="knob" id="knob" type="button" aria-label="主旋钮"></button>
+            <button class="knob future" id="future" type="button" aria-label="续写旋钮">
+              <span>节奏：明快 <b>64%</b></span>
             </button>
             <div class="tray">
-              <span>idle</span>
-              <span>words<b id="count">0</b></span>
-              <span>boxes<b>1</b></span>
-              <button type="button" data-toggle>sound<b>on</b></button>
+              <span>空闲</span>
+              <span>词数<b id="count">0</b></span>
+              <span>关注框<b>1</b></span>
+              <button type="button" data-toggle>音效<b>开</b></button>
             </div>
           </div>
-          <p class="note">
-            Move toward the text, the shaded box, the knobs and the tray, and watch them wake before the pointer arrives; drag the main knob to scrub, or the
-            dashed one to move it. Switch to the OS pointer to compare.
-          </p>
+          <p class="note">靠近正文、关注框、旋钮或状态栏，观察它们提前亮起。拖动主旋钮前后浏览文本，拖动虚线旋钮移动它的位置。可切换到系统指针对比。</p>
         </div>
       </section>
 
       <section>
-        <h2><b>02</b>behavior</h2>
+        <h2><b>02</b>交互行为</h2>
         <dl class="spec">
-          <dt>idle</dt>
-          <dd>16px ring at ink-3 with a 2px pip; nothing else.</dd>
-          <dt>approaching a target</dt>
-          <dd>a dashed tether to its nearest edge, up to 80% of ink-3 as the hand nears; the target wakes in proportion.</dd>
-          <dt>touching</dt>
-          <dd>the tether disappears: the ring is on the target, which shows its full hover state.</dd>
-          <dt>near the box or main knob</dt>
-          <dd>close up, a readout: <i>box .91</i>, or the knob's word count.</dd>
-          <dt>pressing, dragging</dt>
-          <dd>ring and pip turn orange; no tether while dragging.</dd>
+          <dt>空闲</dt>
+          <dd>16px 的白色 3 圆环，中心是 2px 圆点。</dd>
+          <dt>接近目标</dt>
+          <dd>虚线连向目标最近边缘，靠近时最高亮到白色 3 的 80%，目标同步亮起。</dd>
+          <dt>接触目标</dt>
+          <dd>圆环接触目标后，虚线消失，目标呈现完整的悬停效果。</dd>
+          <dt>靠近关注框或主旋钮</dt>
+          <dd>靠近时显示读数： <i>关注框 .91</i>，或主旋钮的词数。</dd>
+          <dt>按下或拖动</dt>
+          <dd>圆环和中心点变橙，拖动时隐藏虚线。</dd>
         </dl>
       </section>
 
       <section>
-        <h2><b>03</b>principles</h2>
+        <h2><b>03</b>设计原则</h2>
         <dl class="spec">
-          <dt>never locks</dt>
-          <dd>the pointer is always exactly where the hand is; it never snaps to or reshapes around geometry.</dd>
-          <dt>elements wake by vicinity</dt>
-          <dd>
-            within 120px a target reacts in proportion to nearness (eased): a knob's hover ring fades in, the attention box deepens, a tray control brightens.
-            Full hover state only on touch.
-          </dd>
-          <dt>one nearest</dt>
-          <dd>only the nearest target is pointed to (tick, tether, strongest frame, label); everything else stays quiet.</dd>
-          <dt>orange = live</dt>
-          <dd>only while the hand presses or drags, or the steering vector pulls; while dragging, nothing else wakes.</dd>
-          <dt>latency</dt>
-          <dd>
-            a page-drawn pointer trails the hardware one by about a frame. It is drawn straight from the pointer event, never on a later frame, and only on
-            desktop pointers; touch keeps none.
-          </dd>
+          <dt>不吸附目标</dt>
+          <dd>指针精确跟随鼠标，其位置和形状不受目标影响。</dd>
+          <dt>元素随距离亮起</dt>
+          <dd>进入 120px 范围后，旋钮外圈、关注框底色和状态栏控件按距离渐变，接触时达到完整的悬停效果。</dd>
+          <dt>标记最近的目标</dt>
+          <dd>刻度、引线、最亮的边框和标签指向最近的目标。</dd>
+          <dt>橙色表示正在操作</dt>
+          <dd>按下、拖动或引导时显示橙色，拖动期间其他元素保持原状。</dd>
+          <dt>延迟</dt>
+          <dd>页面指针比硬件指针约慢一帧，由指针事件直接绘制。触屏继续使用原生交互。</dd>
         </dl>
       </section>
     </main>
@@ -527,7 +514,7 @@
       for (const button of document.querySelectorAll(".tray button[data-toggle]"))
         button.addEventListener("click", () => {
           const value = button.querySelector("b")
-          value.textContent = value.textContent === "on" ? "off" : "on"
+          value.textContent = value.textContent === "开" ? "关" : "开"
         })
 
       /** The box's words as one rectangle per line, so a box that wraps is never treated as a block across the column. */
@@ -545,9 +532,9 @@
       /** Everything the hand can act on, each with its boxes, the element that shows its nearness, and a label for when it is nearest. */
       function targets() {
         return [
-          { kind: "knob", element: knob, rects: [knob.getBoundingClientRect()], label: () => `<b>${shown}</b> words` },
+          { kind: "knob", element: knob, rects: [knob.getBoundingClientRect()], label: () => `<b>${shown}</b> 词` },
           { kind: "future", element: future, rects: [future.getBoundingClientRect()], label: () => "" },
-          { kind: "box", element: col, variable: "--box-near", rects: boxLineRects(), label: () => `box <b>.${Math.round(BOX.score * 100)}</b>` },
+          { kind: "box", element: col, variable: "--box-near", rects: boxLineRects(), label: () => `关注框 <b>.${Math.round(BOX.score * 100)}</b>` },
           ...[...document.querySelectorAll(".tray button")].map((element) => ({
             kind: "button",
             element,

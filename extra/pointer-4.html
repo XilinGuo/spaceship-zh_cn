@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-pointer="custom">
+<html lang="zh-CN" data-pointer="custom">
   <head>
     <meta charset="UTF-8" />
-    <title>text · pointer 4 · steering</title>
+    <title>指针 04 · 引导</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @font-face {
@@ -461,134 +461,118 @@
   </head>
   <body>
     <main>
-      <nav class="experiments" aria-label="experiments">
+      <nav class="experiments" aria-label="设计实验">
         <p>
-          <b>style</b>
-          <a href="style-1.html">instrument</a>
-          <a href="style-2.html">signal</a>
-          <a href="style-3.html">telemetry</a>
-          <a href="style-4.html">merged</a>
+          <b>样式</b>
+          <a href="style-1.html">仪表</a>
+          <a href="style-2.html">信号</a>
+          <a href="style-3.html">遥测</a>
+          <a href="style-4.html">融合</a>
         </p>
         <p>
-          <b>sound</b>
-          <a href="soundboard.html">soundboard</a>
+          <b>音效</b>
+          <a href="soundboard.html">音效面板</a>
         </p>
         <p>
-          <b>knob</b>
-          <a href="knob-states.html">buffer states</a>
+          <b>旋钮</b>
+          <a href="knob-states.html">缓冲状态</a>
         </p>
         <p>
-          <b>rail</b>
-          <a href="bar-1.html">histogram</a>
-          <a href="bar-2.html">profile</a>
-          <a href="bar-3.html">meters</a>
+          <b>侧栏</b>
+          <a href="bar-1.html">柱状图</a>
+          <a href="bar-2.html">曲线</a>
+          <a href="bar-3.html">分段仪表</a>
         </p>
         <p>
-          <b>pointer</b>
-          <a href="pointer-1.html">crosshair</a>
-          <a href="pointer-2.html">ring</a>
-          <a href="pointer-3.html">field</a>
-          <a href="pointer-4.html" aria-current="page">steering</a>
-          <a href="pointer-5.html">combined</a>
+          <b>指针</b>
+          <a href="pointer-1.html">十字线</a>
+          <a href="pointer-2.html">圆环</a>
+          <a href="pointer-3.html">交互范围</a>
+          <a href="pointer-4.html" aria-current="page">引导</a>
+          <a href="pointer-5.html">综合</a>
         </p>
         <p>
-          <b>tray</b>
-          <a href="tray-1.html">modules</a>
+          <b>状态栏</b>
+          <a href="tray-1.html">模块</a>
           <a href="tray-2.html">tmux</a>
-          <a href="tray-3.html">gauges</a>
+          <a href="tray-3.html">仪表组</a>
         </p>
       </nav>
       <header>
-        <h1>text / pointer 4 — steering</h1>
+        <h1>指针 04 · 引导</h1>
         <p>
-          The hand as a steering vector. Instead of dragging the main knob, the hand points somewhere ahead in the text and the knob is pulled there along the
-          reading order: fast when the hand points far ahead, slowing as it arrives, never past it. A line from the knob to the hand shows the pull, orange
-          while pulling because the knob is changing, with a tick per five words still to go; a caret in the text marks where the knob is heading. It works with
-          either pointer: the vector is drawn under it.
+          指向正文前方时，主旋钮会沿阅读顺序朝目标移动，距离越远速度越快，接近后减速并停在目标处。引导线在移动时为橙色，每五个待经过的词有一格刻度。文本插入标记显示目标。两种指针都支持引导线。
         </p>
         <div style="display: grid; gap: 8px; align-content: start">
           <div class="switch">
-            pointer
-            <button type="button" data-mode="custom" aria-pressed="true">custom</button>
-            <button type="button" data-mode="os" aria-pressed="false">os</button>
+            指针
+            <button type="button" data-mode="custom" aria-pressed="true">自定义</button>
+            <button type="button" data-mode="os" aria-pressed="false">系统</button>
           </div>
           <div class="switch" id="style">
-            style
-            <button type="button" data-style="ring" aria-pressed="true">ring</button>
-            <button type="button" data-style="crosshair" aria-pressed="false">crosshair</button>
+            样式
+            <button type="button" data-style="ring" aria-pressed="true">圆环</button>
+            <button type="button" data-style="crosshair" aria-pressed="false">十字线</button>
           </div>
           <div class="switch" id="engage">
-            steer
-            <button type="button" data-engage="press" aria-pressed="true">press to pull</button>
-            <button type="button" data-engage="hover" aria-pressed="false">hover pulls</button>
+            引导
+            <button type="button" data-engage="press" aria-pressed="true">按住引导</button>
+            <button type="button" data-engage="hover" aria-pressed="false">悬停引导</button>
           </div>
         </div>
       </header>
 
       <section>
-        <h2><b>01</b>try</h2>
+        <h2><b>01</b>试一试</h2>
         <div style="display: grid; gap: 12px">
           <div class="stage" id="stage">
             <p class="col" id="col"></p>
-            <button class="knob" id="knob" type="button" aria-label="main knob"></button>
-            <button class="knob future" id="future" type="button" aria-label="future knob">
-              <span>pace: brisk <b>64%</b></span>
+            <button class="knob" id="knob" type="button" aria-label="主旋钮"></button>
+            <button class="knob future" id="future" type="button" aria-label="续写旋钮">
+              <span>节奏：明快 <b>64%</b></span>
             </button>
             <div class="tray">
-              <span>idle</span>
-              <span>words<b id="count">0</b></span>
-              <span>boxes<b>1</b></span>
-              <button type="button" data-toggle>sound<b>on</b></button>
+              <span>空闲</span>
+              <span>词数<b id="count">0</b></span>
+              <span>关注框<b>1</b></span>
+              <button type="button" data-toggle>音效<b>开</b></button>
             </div>
           </div>
           <p class="note">
-            Point ahead of the main knob in the text and press anywhere (not on a knob or control) to pull it there; let go to stop. With <b>hover pulls</b>,
-            pointing ahead is enough. Point behind it to see that nothing pulls.
+            在主旋钮前方的非控件区域按住，便可引导旋钮移动。松开后停止。开启 <b>悬停引导</b>后，仅需指向前方。指向旋钮后方时可观察停止引导的状态。
           </p>
         </div>
       </section>
 
       <section>
-        <h2><b>02</b>behavior</h2>
+        <h2><b>02</b>交互行为</h2>
         <dl class="spec">
-          <dt>pointing ahead, engaged</dt>
-          <dd>
-            the knob is pulled toward the word under the hand at 2.5× the gap per second (3 to 40 words/s); the vector is orange, ticked every 5 words to go,
-            the destination caret orange; the readout: <i>+12 words · 30 w/s</i>.
-          </dd>
-          <dt>arriving</dt>
-          <dd>the pull slows with the gap; the ticks drop off one by one; at the destination the vector ends.</dd>
-          <dt>pointing behind the knob</dt>
-          <dd>nothing pulls: the vector is dashed ink-4, no destination, the readout says so. Moving back stays a deliberate drag.</dd>
-          <dt>engaging</dt>
-          <dd>
-            <i>press to pull</i>: hold anywhere that is not a knob or a control. <i>hover pulls</i>: whenever the hand is ahead of the knob in the scene;
-            stronger, and easier to trigger by accident.
-          </dd>
-          <dt>with either pointer</dt>
-          <dd>ring or crosshair keep their own behavior at the hand; the vector and destination are drawn beneath them.</dd>
+          <dt>指向前方并开始引导</dt>
+          <dd>旋钮朝指针所指词语移动，速度为剩余词数的 2.5 倍，每秒 3 至 40 词。引导线和目标标记呈橙色，每五词标一格。读数如下： <i>+12 词 · 30 词/秒</i>.</dd>
+          <dt>接近目的地</dt>
+          <dd>距离缩短时，旋钮减速，刻度逐个消失。到达目标后引导线消失。</dd>
+          <dt>指向主旋钮后方</dt>
+          <dd>暂停引导，显示白色 4 的虚线和相应提示。回退文本仍需拖动主旋钮。</dd>
+          <dt>启动引导</dt>
+          <dd><i>按住引导</i>：在旋钮和控件以外的区域按住。 <i>悬停引导</i>：指针移到旋钮前方就开始引导，响应更直接，也更容易误触。</dd>
+          <dt>兼容两种指针</dt>
+          <dd>圆环和十字线各自保留交互效果，引导线和目标标记显示在它们下方。</dd>
         </dl>
       </section>
 
       <section>
-        <h2><b>03</b>principles</h2>
+        <h2><b>03</b>设计原则</h2>
         <dl class="spec">
-          <dt>never locks</dt>
-          <dd>the pointer is always exactly where the hand is; it never snaps to or reshapes around geometry.</dd>
-          <dt>elements wake by vicinity</dt>
-          <dd>
-            within 120px a target reacts in proportion to nearness (eased): a knob's hover ring fades in, the attention box deepens, a tray control brightens.
-            Full hover state only on touch.
-          </dd>
-          <dt>one nearest</dt>
-          <dd>only the nearest target is pointed to (tick, tether, strongest frame, label); everything else stays quiet.</dd>
-          <dt>orange = live</dt>
-          <dd>only while the hand presses or drags, or the steering vector pulls; while dragging, nothing else wakes.</dd>
-          <dt>latency</dt>
-          <dd>
-            a page-drawn pointer trails the hardware one by about a frame. It is drawn straight from the pointer event, never on a later frame, and only on
-            desktop pointers; touch keeps none.
-          </dd>
+          <dt>不吸附目标</dt>
+          <dd>指针精确跟随鼠标，其位置和形状不受目标影响。</dd>
+          <dt>元素随距离亮起</dt>
+          <dd>进入 120px 范围后，旋钮外圈、关注框底色和状态栏控件按距离渐变，接触时达到完整的悬停效果。</dd>
+          <dt>标记最近的目标</dt>
+          <dd>刻度、引线、最亮的边框和标签指向最近的目标。</dd>
+          <dt>橙色表示正在操作</dt>
+          <dd>按下、拖动或引导时显示橙色，拖动期间其他元素保持原状。</dd>
+          <dt>延迟</dt>
+          <dd>页面指针比硬件指针约慢一帧，由指针事件直接绘制。触屏继续使用原生交互。</dd>
         </dl>
       </section>
     </main>
@@ -661,7 +645,7 @@
       for (const button of document.querySelectorAll(".tray button[data-toggle]"))
         button.addEventListener("click", () => {
           const value = button.querySelector("b")
-          value.textContent = value.textContent === "on" ? "off" : "on"
+          value.textContent = value.textContent === "开" ? "关" : "开"
         })
 
       /** The box's words as one rectangle per line, so a box that wraps is never treated as a block across the column. */
@@ -679,9 +663,9 @@
       /** Everything the hand can act on, each with its boxes, the element that shows its nearness, and a label for when it is nearest. */
       function targets() {
         return [
-          { kind: "knob", element: knob, rects: [knob.getBoundingClientRect()], label: () => `<b>${shown}</b> words` },
+          { kind: "knob", element: knob, rects: [knob.getBoundingClientRect()], label: () => `<b>${shown}</b> 词` },
           { kind: "future", element: future, rects: [future.getBoundingClientRect()], label: () => "" },
-          { kind: "box", element: col, variable: "--box-near", rects: boxLineRects(), label: () => `box <b>.${Math.round(BOX.score * 100)}</b>` },
+          { kind: "box", element: col, variable: "--box-near", rects: boxLineRects(), label: () => `关注框 <b>.${Math.round(BOX.score * 100)}</b>` },
           ...[...document.querySelectorAll(".tray button")].map((element) => ({
             kind: "button",
             element,
@@ -910,7 +894,7 @@
           const end = words[Math.max(0, Math.min(words.length, target) - 1)].getBoundingClientRect()
           destination.style.translate = `${end.right + 1}px ${end.top}px`
           destination.style.height = `${end.height}px`
-          readout.innerHTML = state === "pulling" ? `<b>+${gap}</b> words · ${Math.round(rate)} w/s` : "behind the knob"
+          readout.innerHTML = state === "pulling" ? `<b>+${gap}</b> 词 · ${Math.round(rate)} 词/秒` : "主旋钮后方"
           readout.style.translate = `${to.x + 12}px ${to.y + 10}px`
         }
       }
