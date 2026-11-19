@@ -1,4 +1,5 @@
 import type { Point } from "../point.ts"
+import { displayDimensionName } from "./dimension-labels.ts"
 import { pathOf } from "./links.ts"
 import { optionIndexAt, type Dimension } from "./dimension.ts"
 
@@ -73,8 +74,9 @@ export function hudNodesOf({ center, rimRadius, axis, view, readout, knob }: Hud
     return { text, x, y, anchor, baseline }
   }
   /** A selected label sits on a filled plate, measured here since the nodes are not on the page yet. */
-  const labelAt = (swing: number, content: string, isSelected = false): SVGElement[] => {
+  const labelAt = (swing: number, content: string, isSelected = false, dimension?: string): SVGElement[] => {
     const { text, x, y, anchor, baseline } = textAt(swing, rimRadius + LABEL_GAP_PX, content, true)
+    if (dimension !== undefined) text.dataset.dimension = dimension
     if (!isSelected) return [text]
     text.dataset.selected = ""
     const width = widthOf(content) + 2 * LABEL_PADDING_PX
@@ -110,8 +112,9 @@ export function hudNodesOf({ center, rimRadius, axis, view, readout, knob }: Hud
   if (view.phase === "choosing") {
     rim.dataset.dashed = ""
     const { names, candidate } = view
-    const labels = names.flatMap((name, i) => labelAt(sectorStart(names.length, i + 0.5), name, i === candidate))
-    return [backdrop, rim, readoutAt(names), ...(names.length ? [boundariesOf(names.length)] : []), ...labels]
+    const displayNames = names.map(displayDimensionName)
+    const labels = displayNames.flatMap((label, i) => labelAt(sectorStart(names.length, i + 0.5), label, i === candidate, names[i]))
+    return [backdrop, rim, readoutAt(displayNames), ...(names.length ? [boundariesOf(names.length)] : []), ...labels]
   }
 
   const { dimension, swing } = view

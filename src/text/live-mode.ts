@@ -1,8 +1,10 @@
 import { KEY_STORAGE as CEREBRAS_KEY_STORAGE } from "../llm/cerebras.ts"
 import { KEY_STORAGE as GEMINI_KEY_STORAGE } from "../llm/decisions.ts"
 
-/** Each key's field in the dialog's form, by name, and where it is kept for reuse. */
-const KEY_FIELDS = { cerebras: CEREBRAS_KEY_STORAGE, gemini: GEMINI_KEY_STORAGE }
+const KEY_FIELDS = [
+  { name: "cerebras", service: "Cerebras", storageKey: CEREBRAS_KEY_STORAGE },
+  { name: "gemini", service: "Gemini", storageKey: GEMINI_KEY_STORAGE },
+]
 
 /**
  * Sim plays simulated sources; flight calls the models. The sources are chosen when the page loads, so switching reloads it in the other mode.
@@ -12,18 +14,30 @@ export function bindModeToggle(toggle: HTMLButtonElement, dialog: HTMLDialogElem
   const form = dialog.querySelector("form")!
   const inputOf = (name: string) => form.elements.namedItem(name) as HTMLInputElement
   toggle.setAttribute("aria-pressed", `${isLive}`)
-  toggle.querySelector("b")!.textContent = isLive ? "flight" : "sim"
+  toggle.querySelector("b")!.textContent = isLive ? "实时" : "模拟"
+
+  for (const { name, service } of KEY_FIELDS) {
+    const input = inputOf(name)
+    input.addEventListener("invalid", () => {
+      if (input.validity.valueMissing) input.setCustomValidity(`请输入 ${service} API 密钥。`)
+    })
+    input.addEventListener("input", () => input.setCustomValidity(""))
+  }
 
   toggle.addEventListener("click", () => {
     if (isLive) return reloadAs(false)
-    for (const [name, storageKey] of Object.entries(KEY_FIELDS)) inputOf(name).value = localStorage.getItem(storageKey) ?? ""
+    for (const { name, storageKey } of KEY_FIELDS) {
+      const input = inputOf(name)
+      input.value = localStorage.getItem(storageKey) ?? ""
+      input.setCustomValidity("")
+    }
     dialog.showModal()
   })
   dialog.addEventListener("close", () => {
     const choice = dialog.returnValue
     dialog.returnValue = ""
     if (choice !== "live") return
-    for (const [name, storageKey] of Object.entries(KEY_FIELDS)) localStorage.setItem(storageKey, inputOf(name).value.trim())
+    for (const { name, storageKey } of KEY_FIELDS) localStorage.setItem(storageKey, inputOf(name).value.trim())
     reloadAs(true)
   })
 }

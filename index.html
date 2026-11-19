@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>Spaceship</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spaceship · AI 写作驾驶舱</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>" />
     <style>
       @property --fill {
@@ -59,6 +60,9 @@
         color: var(--ink);
         font:
           var(--text-size) "JetBrains Mono Variable",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "Noto Sans CJK SC",
           monospace;
         -webkit-font-smoothing: antialiased;
       }
@@ -577,9 +581,7 @@
 
         /* Every reading has a fixed width that fits its widest value, so the centered tray never shifts as digits come and go. */
         [data-field="rate"] b,
-        [data-field="latency"] b {
-          width: 7ch;
-        }
+        [data-field="latency"] b,
         [data-field="words"] b {
           width: 9ch;
         }
@@ -592,6 +594,32 @@
         /* Streaming shows as the live rate and the growing buffer turning orange. */
         #status[data-streaming] :is([data-field="rate"] b, [data-field="words"] small) {
           color: var(--hot);
+        }
+      }
+      @media (max-width: 580px) {
+        :root {
+          --tray-height: 36px;
+        }
+        #tray {
+          flex-wrap: wrap;
+          align-content: center;
+          padding-inline: 0;
+          line-height: calc(var(--tray-height) / 2);
+
+          &::before {
+            content: "";
+            flex-basis: 100%;
+            order: 1;
+            height: 0;
+          }
+          .zone:last-child,
+          #sound-toggle,
+          #extra-link {
+            order: 2;
+          }
+          .zone:last-child {
+            border-left: none;
+          }
         }
       }
       @keyframes pulse {
@@ -850,7 +878,7 @@
   </head>
   <body>
     <div id="rail" aria-hidden="true"></div>
-    <div id="text"></div>
+    <div id="text" lang="en"></div>
     <svg id="links" aria-hidden="true">
       <path id="attention-links" />
       <path id="attention-active-link" />
@@ -862,24 +890,24 @@
       id="pointer"
       class="knob"
       type="button"
-      aria-label="drag to scrub the text forward or back, double click to expand attention highlights or remove everything attached, double click and hold to open the fan menu"
+      aria-label="主旋钮。拖动可推进或回退文本。双击可展开关注词句或清除所有关联项。双击并按住可打开扇形菜单。"
     ></button>
     <template id="future-knob">
-      <button class="knob future" type="button" aria-label="future knob, …, double click to delete"><span>…</span></button>
+      <button class="knob future" type="button" aria-label="续写旋钮，双击移除"><span>…</span></button>
     </template>
     <div id="cursor" aria-hidden="true"></div>
     <footer id="tray">
-      <button id="mode-toggle" type="button" aria-pressed="false" aria-label="flight mode">mode<b>sim</b></button>
+      <button id="mode-toggle" type="button" aria-pressed="false" aria-label="实时模式">模式<b>模拟</b></button>
       <output id="status" aria-live="off"></output>
-      <button id="sound-toggle" type="button" aria-pressed="true" aria-label="sound">♪<b>on</b></button>
-      <a id="extra-link" href="extra/style-1.html">extra</a>
+      <button id="sound-toggle" type="button" aria-pressed="true" aria-label="音效">♪<b>开</b></button>
+      <a id="extra-link" href="extra/style-1.html">设计稿</a>
     </footer>
     <dialog id="live-keys" aria-labelledby="live-keys-title" aria-describedby="live-keys-note" closedby="closerequest">
       <form method="dialog" autocomplete="off">
-        <h2 id="live-keys-title">launch</h2>
-        <p id="live-keys-note">Lift off from the simulator to call the real API with your own keys, kept in this browser's local storage.</p>
+        <h2 id="live-keys-title">开启实时模式</h2>
+        <p id="live-keys-note">实时模式会使用你提供的密钥调用模型 API。密钥保存在当前浏览器的本地存储中。</p>
         <label
-          >cerebras
+          ><span>Cerebras<br />API 密钥</span>
           <input
             name="cerebras"
             type="text"
@@ -895,7 +923,7 @@
             autofocus
         /></label>
         <label
-          >gemini
+          ><span>Gemini<br />API 密钥</span>
           <input
             name="gemini"
             type="text"
@@ -910,8 +938,8 @@
             data-form-type="other"
         /></label>
         <p class="actions">
-          <button type="button" command="close" commandfor="live-keys">abort</button>
-          <button value="live">launch</button>
+          <button type="button" command="close" commandfor="live-keys">取消</button>
+          <button value="live">启动</button>
         </p>
       </form>
     </dialog>

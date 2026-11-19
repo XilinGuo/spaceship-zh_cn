@@ -9,7 +9,7 @@ import { encodeGif, startRecording } from "./capture/recorder.mjs"
  * Records README clips of the app in flight mode, one per idea: `node scripts/capture-clips.mjs [name…]` with the dev server running (`npm run dev -- --port 5280`).
  * Model calls go through `capture/api-proxy.mjs` with the keys from `.env`. GIFs are written to `extra/clips/`.
  */
-const APP_URL = process.env.APP_URL ?? "http://localhost:5280/spaceship/?live=true"
+const APP_URL = process.env.APP_URL ?? "http://localhost:5280/spaceship-zh_cn/?live=true"
 const CHROMIUM = process.env.CHROMIUM ?? "/snap/bin/chromium"
 const OUTPUT_DIR = resolve(import.meta.dirname, "../extra/clips")
 const VIEWPORT = { width: 1280, height: 800 }
@@ -166,7 +166,7 @@ async function futureSteering({ page, app, hand }) {
         await hand.press()
         const options = await app.menuOptions()
         await hand.pause(250)
-        const choice = options.find(({ label }) => CONCRETE_DIMENSIONS.includes(label)) ?? options[0]
+        const choice = options.find(({ dimension }) => CONCRETE_DIMENSIONS.includes(dimension)) ?? options[0]
         const fan = fanOf(knob, options)
         const chosenAt = fan.swingOf(choice)
         await hand.moveTo(fan.at(chosenAt, 60), { ms: 550 })
@@ -291,9 +291,10 @@ function appOf(page) {
       page
         .waitForFunction(
           () => {
-            const options = [...document.querySelectorAll("#future-hud text")]
-              .filter((text) => /[a-z]{3}/.test(text.textContent ?? ""))
-              .map((text) => ((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, label: text.textContent }))(text.getBoundingClientRect()))
+            const options = [...document.querySelectorAll("#future-hud text[data-dimension]")].map((text) => {
+              const { x, y, width, height } = text.getBoundingClientRect()
+              return { x: x + width / 2, y: y + height / 2, dimension: text.dataset.dimension }
+            })
             return options.length >= 3 && options
           },
           null,

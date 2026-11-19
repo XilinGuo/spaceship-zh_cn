@@ -11,11 +11,11 @@ export function showStatus(element: HTMLElement, { isGenerating, firstChunkMs, w
   element.toggleAttribute("data-streaming", isGenerating)
   element.replaceChildren(
     zone(
-      field("rate", glyph("»", "rate"), wordsPerSecond === undefined ? undefined : `${Math.round(wordsPerSecond)}`, "w/s"),
-      field("latency", glyph("▼", "latency to first chunk"), firstChunkMs === undefined ? undefined : `${Math.round(firstChunkMs)}`, "ms"),
+      field("rate", glyph("»", "生成速度"), wordsPerSecond === undefined ? undefined : `${Math.round(wordsPerSecond)}`, "词/秒"),
+      field("latency", glyph("▼", "首段响应耗时"), firstChunkMs === undefined ? undefined : `${Math.round(firstChunkMs)}`, "毫秒"),
     ),
-    zone(field("words", glyph("¶", "words, + generated past the knob"), `${words}`, `+${buffer}`)),
-    zone(field("boxes", "box", `${boxes}`), field("steering", "steer", `${steering}`), field("pinned", "pin", `${pinned}`)),
+    zone(field("words", glyph("¶", "已显示的词数，+ 表示已生成但尚未显示的词数"), `${words}`, `+${buffer}`)),
+    zone(field("boxes", "关注框", `${boxes}`), field("steering", "调节", `${steering}`), field("pinned", "固定", `${pinned}`)),
   )
 }
 
